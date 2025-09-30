@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+
+<html lang="es">
+
+<head>
+  <script>
+    if (!localStorage.getItem('theme')) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gineeri – Framework .NET</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <!--referencia index https://www.pinterest.com/pin/867928159449337545/-->>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand neon-gradient" href="index.html">Gineeri</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+
+          <a class="dropdown-link-unico nav-link" href="index.html">Inicio</a>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="documentaciónDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Soluciones
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="documentaciónDropdown">
+              <li><a href="soluciones/inmuebles.html" class="dropdown-link">Inmuebles</a></li>
+              <li><a href="soluciones/juridico.html" class="dropdown-link">Jurídico</a></li>
+              <li><a href="soluciones/iso.html" class="dropdown-link">Iso</a></li>
+            </ul>
+          </li>
+
+          <a class="dropdown-link-unico nav-link" href="partners.html">Partners</a>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="acercaDeDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Acerca de
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="acercaDeDropdown">
+              <li><a href="acerca-de/nosotros.html" class="dropdown-link">Nosotros</a></li>
+            </ul>
+          </li>
+
+          <button class="theme-toggle-minimal" id="themeToggle" onclick="toggleDarkMode()">
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </button>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="primer-section">
+    <header class="text-center">
+      <div class="container">
+        <h1><span class="encode-sans-condensed-extrabold text-giant neon-gradient">Gineeri</span></h1>
+        <p class="index-encabezado-texto">Un marco integral para sistemas a medida.</p>
+        <!--<button class="button-index">Vamos</button>
+        <button class="button-index">Ver demo</button>
+        <button class="button-index">Descargar ejemplo</button>-->
+      </div>
+    </header>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="row align-items-center justify-content-between"> 
+        <div class="col-lg-5">
+          <div class="novalink-title fw-bold mb-4">Optimización operativa mediante <span class="neon-gradient">sistemas</span> de información</div>
+        </div>
+        <div class="col-lg-6">
+          <p class="index-encabezado-descripcion">
+            Especializada en el desarrollo de soluciones tecnológicas basadas en sistemas de
+            información que permiten a las organizaciones ser más productivas, rentables y competitivas.
+          </p>
+          <p class="index-encabezado-descripcion">
+            Orientado a reducir costos operativos y administrativos, optimizar procesos estratégicos (core business),
+            generar nuevas oportunidades comerciales y ofrecer visibilidad en tiempo real de los resultados
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+
+        <!-- Recuadro 1 -->
+        <div class="col-md-4">
+          <div class="feature-card text-center">
+            <h3 class="feature-title">Optimización de procesos empresariales</h3>
+            <p class="feature-description">Mejoramos eficiencia, reducimos costos y fortalecemos procesos clave con soluciones tecnológicas integradas y funcionales.</p>
+          </div>
+        </div>
+
+        <!-- Recuadro 2 -->
+        <div class="col-md-4">
+          <div class="feature-card text-center">
+            <h3 class="feature-title">Sistemas de información a medida</h3>
+            <p class="feature-description">Creamos plataformas adaptadas, integrando datos, automatizando tareas y facilitando decisiones estratégicas en tiempo real.</p>
+          </div>
+        </div>
+
+        <!-- Recuadro 3 -->
+        <div class="col-md-4">
+          <div class="feature-card text-center">
+            <h3 class="feature-title">Automatización e integración digital</h3>
+            <p class="feature-description">Conectamos áreas clave, eliminamos redundancias y agilizamos procesos mediante herramientas digitales simples y efectivas.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="row">
+        <!-- Columna del título -->
+        <div class="col-lg-4 mb-5 mb-lg-0">
+          <h2 class="fw-bold mb-4">Preguntas Frecuentes</h2>
+          <p>¿No puedes encontrar lo que buscas? Contacta a nuestro equipo de soporte.</p>
+        </div>
+
+        <!-- Columna de acordeones -->
+        <div class="col-lg-8">
+          <div class="accordion custom-accordion" id="faqAccordion">
+
+            <!-- Pregunta 1 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button custom-accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#faq1">
+                  ¿Necesito instalar algo para usar Gineeri?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  No. Gineeri funciona completamente en la nube. Solo necesitas conexión a internet y un navegador actualizado.
+                </div>
+              </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button custom-accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#faq2">
+                  ¿Puedo escalar mi plan a medida que crece mi operación?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Sí. Nuestros planes están diseñados para crecer contigo. Puedes cambiar de plan en cualquier momento sin perder tus datos.
+                </div>
+              </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button custom-accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#faq3">
+                  ¿Puedo integrar Gineeri con otros sistemas?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Sí. Ofrecemos opciones de integración con sistemas contables, CRM, plataformas públicas y más. Consulta el plan Empresarial o Premium.
+                </div>
+              </div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button custom-accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#faq4">
+                  ¿Cuántos usuarios puedo tener en mi cuenta?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Depende del plan que elijas. Desde cuentas individuales hasta equipos completos con roles personalizados.
+                </div>
+              </div>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button custom-accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#faq5">
+                  ¿Qué tipo de soporte ofrecen?
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Brindamos soporte por correo, chat y sesiones personalizadas según el plan. Los planes superiores incluyen acompañamiento técnico y comercial.
+                </div>
+              </div>
+            </div>
+
+            <!-- Pregunta 6 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button custom-accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#faq6">
+                  ¿Hay contrato mínimo o permanencia?
+                </button>
+              </h3>
+              <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  No. Puedes cancelar o modificar tu suscripción en cualquier momento. Sin cláusulas ocultas.
+                </div>
+              </div>
+            </div>
+
+            <!-- Pregunta 6 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button custom-accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#faq7">
+                  ¿En qué países está disponible Gineeri?
+                </button>
+              </h3>
+              <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                  Actualmente operamos en toda Latinoamérica. Si tienes una operación internacional, contáctanos para opciones personalizadas.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="section-final">
+    <div class="container text-center">
+      <h5 class="mb-4">Contacto</h5>
+      <p>¿Quieres probar Gineeri en tu empresa o colaborar en su evolución?</p>
+      <p><strong>contacto@Gineeri.com</strong></p>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="theme.js"></script>
+
+
+</body>
+
+</html>

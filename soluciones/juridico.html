@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gineeri – Framework .NET</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand neon-gradient" href="../index.html">Gineeri</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+
+                    <a class="dropdown-link-unico nav-link" href="../index.html">Inicio</a>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="documentaciónDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Soluciones
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="documentaciónDropdown">
+                            <li><a href="inmuebles.html" class="dropdown-link">Inmuebles</a></li>
+                            <li><a href="juridico.html" class="dropdown-link">Jurídico</a></li>
+                            <li><a href="iso.html" class="dropdown-link">Iso</a></li>
+                        </ul>
+                    </li>
+
+                    <a class="dropdown-link-unico nav-link" href="../partners.html">Partners</a>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="acercaDeDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Acerca de
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="acercaDeDropdown">
+                            <li><a href="../acerca-de/nosotros.html" class="dropdown-link">Nosotros</a></li>
+                        </ul>
+                    </li>
+
+                    <button class="theme-toggle-minimal" id="themeToggle" onclick="toggleDarkMode()">
+                        <span class="toggle-track">
+                            <span class="toggle-thumb"></span>
+                        </span>
+                    </button>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <section>
+    <div class="mantenimiento">
+        <div class="loader"></div>
+        <h2 class="titulo-mantenimiento">Esta sección está en mantenimiento</h2>
+        <p class="texto-mantenimiento">Estamos trabajando para ofrecerte una mejor experiencia. Vuelve pronto.</p>
+    </div>
+
+  </section>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../theme.js"></script>
+</body>
+
+</html>

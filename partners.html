@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gineeri – Framework .NET</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand neon-gradient" href="../index.html">Gineeri</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+
+                    <a class="dropdown-link-unico nav-link" href="../index.html">Inicio</a>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="documentaciónDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Soluciones
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="documentaciónDropdown">
+                            <li><a href="../soluciones/inmuebles.html" class="dropdown-link">Inmuebles</a></li>
+                            <li><a href="../soluciones/juridico.html" class="dropdown-link">Jurídico</a></li>
+                            <li><a href="../soluciones/iso.html" class="dropdown-link">Iso</a></li>
+                        </ul>
+                    </li>
+
+                    <a class="dropdown-link-unico nav-link" href="partners.html">Partners</a>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="acercaDeDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Acerca de
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="acercaDeDropdown">
+                            <li><a href="acerca-de/nosotros.html" class="dropdown-link">Nosotros</a></li>
+                        </ul>
+                    </li>
+
+                    <button class="theme-toggle-minimal" id="themeToggle" onclick="toggleDarkMode()">
+                        <span class="toggle-track">
+                            <span class="toggle-thumb"></span>
+                        </span>
+                    </button>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section>
+        <div class="container">
+            <div class="row align-items-center justify-content-between">
+                <div class="col-lg-7">
+                    <h1 class="encode-sans-condensed-semibold">Tu talento merece una <span
+                            class="neon-gradient">plataforma</span> que
+                        responda</h1>
+                    <p class="encode-sans-condensed-thin ancho-necesario">
+                        Diseñada para administrar inmobiliarias, condominios, entidades públicas
+                        y empresas que buscan orden, con sus recursos asociados.
+                    </p>
+                </div>
+                <div class="imagen-partner-inicio">
+                    <div class="imagenes-superiores">
+                        <img src="../Imagen/bussinesmen.png" alt="Imagen del partner" class="imagen-partner-inicio1" />
+                        <img src="../Imagen/bussineswomen.png" alt="Imagen del partner"
+                            class="imagen-partner-inicio2" />
+                    </div>
+                    <div class="imagen-partner-inicio-bottom">
+                        <img src="../Imagen/partneshands.png" alt="Imagen del partner" class="imagen-partner-inicio3" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section>
+        <div class="container">
+            <div class="row justify-content-center">
+                <p class="encode-sans-condensed-light text-center titulo-precios">¿Por qué formar parte del ecosistema
+                    Gineeri?</p>
+                <p class="encode-sans-condensed-thin text-center">Colaborar con Gineeri significa acceder a
+                    soluciones
+                    listas para escalar, soporte técnico y comercial continuo, participación en proyectos reales,
+                    herramientas productivas y una red que multiplica oportunidades.</p>
+                <div class="contenedor-recuadros">
+                    
+                    <div class="recuadro">
+                        <h4 class="titulo-recuadro">Soporte técnico y comercial</h4>
+                        <p>Brindamos acompañamiento continuo, materiales de venta y acceso a soluciones listas para
+                            implementar y escalar.</p>
+                    </div>
+                    <div class="recuadro">
+                        <h4 class="titulo-recuadro">Participación en proyectos</h4>
+                        <p>Invitamos a nuestros partners a co-desarrollar soluciones, compartir conocimiento y crecer
+                            juntos en nuevos mercados.</p>
+                    </div>
+                    <div class="recuadro">
+                        <h4 class="titulo-recuadro">Tecnología productiva</h4>
+                        <p>Ofrecemos herramientas que reducen tiempos de desarrollo y aumentan la calidad de las
+                            soluciones entregadas.</p>
+                    </div>
+                    <div class="recuadro">
+                        <h4 class="titulo-recuadro">Red de colaboración</h4>
+                        <p>Formamos parte de un ecosistema que conecta talento, experiencia y oportunidades para generar
+                            valor conjunto.</p>
+                    </div>
+                    <div class="recuadro">
+                        <h4 class="titulo-recuadro">Alianza estratégica</h4>
+                        <p>Colaboramos con empresas que comparten nuestra visión tecnológica y buscan generar impacto
+                            real en sus mercados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Partners 
+    <div class="columna-partner">
+        <div class="columna-izquierda-partner">
+            <div class="contenedor-partner row align-items-center" id="partner1">
+                <div class="col-lg-4">
+                    <img src="../Imagen/perfilpartner.jpg" alt="Imagen del partner" class="imagen-partner" />
+                </div>
+                <div class="col-lg-8">
+                    <p class="encode-sans-condensed-light text-center titulo-precios">Partner</p>
+                    <p>Este espacio reúne los términos clave que forman parte del ecosistema Gineeri. Aquí
+                        encontrarás
+                        definiciones claras, ejemplos prácticos y referencias cruzadas que te ayudarán a comprender
+                        mejor cada concepto técnico.</p>
+
+                    <p>Ya sea que estés comenzando con el framework o profundizando en sus fundamentos, este
+                        glosario
+                        te ofrece una guía rápida y contextual para navegar con precisión por la documentación. Cada
+                        término está diseñado para ayudarte a conectar la teoría con la práctica, sin perder el
+                        enfoque
+                        modular y escalable que caracteriza a Gineeri.</p>
+                </div>
+            </div>
+
+            <div class="contenedor-partner row align-items-center" id="partner2">
+                <div class="col-lg-4">
+                    <img src="../Imagen/perfilpartner.jpg" alt="Imagen del partner" class="imagen-partner" />
+                </div>
+                <div class="col-lg-8">
+                    <p class="encode-sans-condensed-light text-center titulo-precios">Partner</p>
+                    <p>Este espacio reúne los términos clave que forman parte del ecosistema Gineeri. Aquí
+                        encontrarás
+                        definiciones claras, ejemplos prácticos y referencias cruzadas que te ayudarán a comprender
+                        mejor cada concepto técnico.</p>
+
+                    <p>Ya sea que estés comenzando con el framework o profundizando en sus fundamentos, este
+                        glosario
+                        te ofrece una guía rápida y contextual para navegar con precisión por la documentación. Cada
+                        término está diseñado para ayudarte a conectar la teoría con la práctica, sin perder el
+                        enfoque
+                        modular y escalable que caracteriza a Gineeri.</p>
+                </div>
+            </div>
+
+            <div class="contenedor-partner row align-items-center" id="partner3">
+                <div class="col-lg-4">
+                    <img src="../Imagen/perfilpartner.jpg" alt="Imagen del partner" class="imagen-partner" />
+                </div>
+                <div class="col-lg-8">
+                    <p class="encode-sans-condensed-light text-center titulo-precios">Partner</p>
+                    <p>Este espacio reúne los términos clave que forman parte del ecosistema Gineeri. Aquí
+                        encontrarás
+                        definiciones claras, ejemplos prácticos y referencias cruzadas que te ayudarán a comprender
+                        mejor cada concepto técnico.</p>
+
+                    <p>Ya sea que estés comenzando con el framework o profundizando en sus fundamentos, este
+                        glosario
+                        te ofrece una guía rápida y contextual para navegar con precisión por la documentación. Cada
+                        término está diseñado para ayudarte a conectar la teoría con la práctica, sin perder el
+                        enfoque
+                        modular y escalable que caracteriza a Gineeri.</p>
+                </div>
+            </div>
+
+            <div class="contenedor-partner row align-items-center" id="partner4">
+                <div class="col-lg-4">
+                    <img src="../Imagen/perfilpartner.jpg" alt="Imagen del partner" class="imagen-partner" />
+                </div>
+                <div class="col-lg-8">
+                    <p class="encode-sans-condensed-light text-center titulo-precios">Partner</p>
+                    <p>Este espacio reúne los términos clave que forman parte del ecosistema Gineeri. Aquí
+                        encontrarás
+                        definiciones claras, ejemplos prácticos y referencias cruzadas que te ayudarán a comprender
+                        mejor cada concepto técnico.</p>
+
+                    <p>Ya sea que estés comenzando con el framework o profundizando en sus fundamentos, este
+                        glosario
+                        te ofrece una guía rápida y contextual para navegar con precisión por la documentación. Cada
+                        término está diseñado para ayudarte a conectar la teoría con la práctica, sin perder el
+                        enfoque
+                        modular y escalable que caracteriza a Gineeri.</p>
+                </div>
+            </div>
+
+            <div class="contenedor-partner row align-items-center" id="partner5">
+                <div class="col-lg-4">
+                    <img src="../Imagen/perfilpartner.jpg" alt="Imagen del partner" class="imagen-partner" />
+                </div>
+                <div class="col-lg-8">
+                    <p class="encode-sans-condensed-light text-center titulo-precios">Partner</p>
+                    <p>Este espacio reúne los términos clave que forman parte del ecosistema Gineeri. Aquí
+                        encontrarás
+                        definiciones claras, ejemplos prácticos y referencias cruzadas que te ayudarán a comprender
+                        mejor cada concepto técnico.</p>
+
+                    <p>Ya sea que estés comenzando con el framework o profundizando en sus fundamentos, este
+                        glosario
+                        te ofrece una guía rápida y contextual para navegar con precisión por la documentación. Cada
+                        término está diseñado para ayudarte a conectar la teoría con la práctica, sin perder el
+                        enfoque
+                        modular y escalable que caracteriza a Gineeri.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="columna-derecha-partner">
+            <ul class="indicador me-auto mb-2 mb-lg-0">
+                <div class="nav-seccion">
+                    <p class="titulo-seccion neon-gradient">Nuestros Partners</p>
+                </div>
+                <a class="nav-link" href="#partner1">Palabra 1</a>
+                <a class="nav-link" href="#partner2">Palabra 2</a>
+                <a class="nav-link" href="#partner3">Palabra 3</a>
+                <a class="nav-link" href="#partner4">Palabra 4</a>
+                <a class="nav-link" href="#partner5">Palabra 5</a>
+            </ul>
+        </div>
+    </div>-->
+
+    <footer class="bg-f0 text-center py-4">
+        <p class="mb-0">© 2025 Gineeri · Todos los derechos reservados</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href').split('#')[1];
+                const targetElement = document.getElementById(targetId);
+
+                if (targetElement) {
+                    e.preventDefault(); // evita el comportamiento por defecto
+                    const offset = 60; // altura que quieres compensar
+                    const top = targetElement.getBoundingClientRect().top + window.scrollY - offset;
+
+                    window.scrollTo({
+                        top: top,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            indicadores = ['partner1', 'partner2', 'partner3', 'partner4', 'partner5'];
+            const secciones = indicadores;
+
+            window.addEventListener('scroll', () => {
+                let scrollPos = window.scrollY + 130;
+
+                secciones.forEach(id => {
+                    const seccion = document.getElementById(id);
+                    const link = document.querySelector(`a[href*="#${id}"]`);
+
+                    if (seccion && link) {
+                        if (seccion.offsetTop <= scrollPos && seccion.offsetTop + seccion.offsetHeight > scrollPos) {
+                            link.classList.add('activo');
+                        } else {
+                            link.classList.remove('activo');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script src="../theme.js"></script>
+</body>
+
+</html>
