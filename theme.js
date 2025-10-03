@@ -1,4 +1,4 @@
-// ===== GESTIÓN PERSISTENTE DEL MODO OSCURO =====
+// ===== GESTIÓN HÍBRIDA DEL TEMA =====
 function toggleDarkMode() {
   const html = document.documentElement;
   const isDark = html.getAttribute('data-theme') === 'dark';
@@ -12,13 +12,13 @@ function toggleDarkMode() {
 
 function setDarkMode() {
   document.documentElement.setAttribute('data-theme', 'dark');
-  localStorage.setItem('theme', 'dark');
+  localStorage.setItem('user-theme', 'dark');
   updateThemeButton('dark');
 }
 
 function setLightMode() {
   document.documentElement.removeAttribute('data-theme');
-  localStorage.setItem('theme', 'light');
+  localStorage.setItem('user-theme', 'light');
   updateThemeButton('light');
 }
 
@@ -27,67 +27,58 @@ function updateThemeButton(theme) {
   if (!themeToggle) return;
   
   if (theme === 'dark') {
-    themeToggle.querySelector('.toggle-thumb').style.transform = 'translateY(-50%)';
+    themeToggle.querySelector('.toggle-thumb').style.transform = 'translateX(26px) translateY(-50%)';
     themeToggle.querySelector('.toggle-track').style.backgroundColor = '#454545';
   } else {
-    themeToggle.querySelector('.toggle-thumb').style.transform = 'translateY(-50%)';
-    themeToggle.querySelector('.toggle-track').style.backgroundColor = '#aaa';
+    themeToggle.querySelector('.toggle-thumb').style.transform = 'translateX(2px) translateY(-50%)';
+    themeToggle.querySelector('.toggle-track').style.backgroundColor = '#ccc';
   }
 }
 
-// Aplicar tema al cargar
+// Aplicar tema al cargar - RESPETA LA CONFIGURACIÓN DEL SISTEMA
 function loadTheme() {
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme === 'dark') {
+  const userTheme = localStorage.getItem('user-theme');
+  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  
+  // Si el usuario ya eligió un tema, usar esa preferencia
+  if (userTheme === 'dark') {
     setDarkMode();
-  } else {
+  } else if (userTheme === 'light') {
     setLightMode();
+  } else {
+    // Si no hay preferencia guardada, seguir la configuración del sistema
+    if (systemPrefersDark) {
+      setDarkMode();
+    } else {
+      setLightMode();
+    }
   }
+}
+
+// Escuchar cambios en la preferencia del sistema (solo si no hay preferencia de usuario)
+function watchSystemTheme() {
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  mediaQuery.addEventListener('change', (e) => {
+    const userTheme = localStorage.getItem('user-theme');
+    // Solo cambiar si el usuario no ha establecido una preferencia manual
+    if (!userTheme) {
+      if (e.matches) {
+        setDarkMode();
+      } else {
+        setLightMode();
+      }
+    }
+  });
 }
 
 // Cargar tema cuando la página se carga
 document.addEventListener('DOMContentLoaded', function() {
   loadTheme();
-  
-  // También aplicar a iframes y ventanas emergentes
-  applyThemeToFrames();
+  watchSystemTheme();
 });
 
-// Aplicar tema a elementos embebidos
-function applyThemeToFrames() {
-  const theme = localStorage.getItem('theme') || 'light';
-  const iframes = document.querySelectorAll('iframe');
-  
-  iframes.forEach(iframe => {
-    try {
-      iframe.contentWindow.postMessage({
-        type: 'THEME_CHANGE',
-        theme: theme
-      }, '*');
-    } catch (e) {
-      console.log('No se pudo aplicar tema al iframe:', e);
-    }
-  });
+// Reset para seguir nuevamente la configuración del sistema
+function resetToSystemTheme() {
+  localStorage.removeItem('user-theme');
+  loadTheme();
 }
-
-// Escuchar cambios desde otras pestañas
-window.addEventListener('storage', function(e) {
-  if (e.key === 'theme') {
-    if (e.newValue === 'dark') {
-      setDarkMode();
-    } else {
-      setLightMode();
-    }
-  }
-});
-
-// Para comunicación entre iframes
-window.addEventListener('message', function(e) {
-  if (e.data.type === 'THEME_CHANGE') {
-    if (e.data.theme === 'dark') {
-      setDarkMode();
-    } else {
-      setLightMode();
-    }
-  }
-});
