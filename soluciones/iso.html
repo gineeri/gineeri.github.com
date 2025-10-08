@@ -1,248 +1,199 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gineeri – Framework .NET</title>
+    <title>Gineeri – Servicio ISO</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
 </head>
 
 <body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand neon-gradient" href="../index.html">Gineeri</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <a class="dropdown-link-unico nav-link" href="../index.html">Inicio</a>
 
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand neon-gradient" href="../index.html">Gineeri</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="documentaciónDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Soluciones
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="documentaciónDropdown">
+                                <li><a href="inmuebles.html" class="dropdown-link">Inmuebles</a></li>
+                                <li><a href="juridico.html" class="dropdown-link">Jurídico</a></li>
+                                <li><a href="iso.html" class="dropdown-link">Iso</a></li>
+                            </ul>
+                        </li>
 
-                    <a class="dropdown-link-unico nav-link" href="../index.html">Inicio</a>
+                        <a class="dropdown-link-unico nav-link" href="../partners.html">Partners</a>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="documentaciónDropdown" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Soluciones
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="documentaciónDropdown">
-                            <li><a href="inmuebles.html" class="dropdown-link">Inmuebles</a></li>
-                            <li><a href="juridico.html" class="dropdown-link">Jurídico</a></li>
-                            <li><a href="iso.html" class="dropdown-link">Iso</a></li>
-                        </ul>
-                    </li>
-
-                    <a class="dropdown-link-unico nav-link" href="../partners.html">Partners</a>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="acercaDeDropdown" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Acerca de
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="acercaDeDropdown">
-                            <li><a href="../acerca-de/nosotros.html" class="dropdown-link">Nosotros</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <section class="primer-section">
-        <div class="container">
-            <div class="row align-items-center justify-content-between">
-                <div class="col-lg-6">
-                    <h1 class="encode-sans-condensed-semibold">Gineeri Servicio <span
-                            class="neon-gradient">ISO</span></h1>
-                    <p class="encode-sans-condensed-thin ancho-necesario">
-                        Plataforma diseñada para modelar procesos, controlar unidades de negocio y gestionar documentos conforme a estándares operativos y normativos.
-                    </p>
-                </div>
-                <div class="video-recurso">
-                    <video controls width="100%" poster="../Imagen/inmueblescap.png">
-                        <source src="../videos/ClipInmuebles.mp4" type="video/mp4">
-                        Tu navegador no soporta la reproducción de video.
-                    </video>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <div class="container">
-            <p class="encode-sans-condensed-light text-center titulo-gestion">Gestión modular de Servicio ISO</p>
-            <p class="encode-sans-condensed-thin text-center descripcion">Sistema orientado a la trazabilidad operativa, el control documental y la automatización de procesos conforme a la lógica de cada unidad de negocio.</p>
-
-            <div class="feature-buttons justify-content-center ">
-                <button onclick="mostrarContenido('unidadesdenegocio')">Unidades de Negocio</button>
-                <button onclick="mostrarContenido('procesos')">Procesos y Actividades</button>
-                <button onclick="mostrarContenido('documentos')">Documentos y Formatos</button>
-                <button onclick="mostrarContenido('asignaciones')">Asignaciones y Ubicación</button>
-                <button onclick="mostrarContenido('evaluaciones')">Evaluaciones y Muestras</button>
-                <button onclick="mostrarContenido('datosiso')">Datos ISO del Sistema</button>
-            </div>
-
-            <div id="contenedor-dinamico">
-
-                <div id="unidadesdenegocio" class="bloque-recurso activo">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Unidades de Negocio</p>
-                        <p class="linea encode-sans-condensed-thin">• Registra áreas y puestos como unidades operativas, con tipificación estructurada y lógica de control asociada.</p>
-                        <p class="linea encode-sans-condensed-thin">• Configura controles periódicos por frecuencia y formato, vinculando cada unidad a procesos y documentos.</p>
-                        <p class="linea encode-sans-condensed-thin">• Permite trazabilidad entre unidad, formato de muestra, frecuencia de control y resultados evaluativos.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/GestionDeBienesInmuebles.jpg" alt="Gestión de bienes inmuebles"
-                            class="aparece" />
-                    </div>
-                </div>
-
-                <div id="procesos" class="bloque-recurso">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Procesos y Actividades</p>
-                        <p class="linea encode-sans-condensed-thin">• Modela procesos operativos con actividades, tareas y recursos vinculados a unidades de negocio.</p>
-                        <p class="linea encode-sans-condensed-thin">• Registra productos como bienes o servicios, con tipificación detallada y control operativo asociado.</p>
-                        <p class="linea encode-sans-condensed-thin">• Permite trazabilidad entre procesos, tareas, recursos asignados y productos generados.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/modeladoderecursos.png" alt="Modelado de recursos inmobiliarios"
-                            class="aparece" />
-                    </div>
-                </div>
-
-                <div id="documentos" class="bloque-recurso">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Documentos y Formatos</p>
-                        <p class="linea encode-sans-condensed-thin">• Administra formatos con estructura modular: datos, opciones, valores y extensiones configurables.</p>
-                        <p class="linea encode-sans-condensed-thin">• Registra documentos vinculados a formatos, con datos estructurados y valores tipificados por tipo de atributo.</p>
-                        <p class="linea encode-sans-condensed-thin">• Permite trazabilidad entre formato, documento, dato y valor, facilitando control documental y auditoría.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/formulariosinmuebles.png" alt="Formularios dinámicos" class="aparece" />
-                    </div>
-                </div>
-
-                <div id="asignaciones" class="bloque-recurso">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Asignaciones y Ubicación Operativa</p>
-                        <p class="linea encode-sans-condensed-thin">• Registra asignaciones de trabajadores y activos, con tipificación estructurada y ubicación contextual.</p>
-                        <p class="linea encode-sans-condensed-thin">• Configura ubicaciones por unidad organizacional, fecha y vínculo operativo, permitiendo trazabilidad geográfica.</p>
-                        <p class="linea encode-sans-condensed-thin">• Permite seguimiento de activos y personal en función de ubicación, rol y control asignado.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/serviciosprogramables.png" alt="Servicios programables" class="aparece" />
-                    </div>
-                </div>
-
-                <div id="evaluaciones" class="bloque-recurso">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Evaluaciones y Muestras Operativas</p>
-                        <p class="linea encode-sans-condensed-thin">• Registra evaluaciones por unidad de negocio o producto, con gestores responsables y fecha de ejecución.</p>
-                        <p class="linea encode-sans-condensed-thin">• Administra muestras vinculadas a tareas, productos y unidades organizacionales, con trazabilidad estructurada.</p>
-                        <p class="linea encode-sans-condensed-thin">• Permite seguimiento por tipo de elemento evaluado, gestor asignado y resultados obtenidos.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/usuariosderecursos.jpg" alt="Usuarios de recurso" class="aparece" />
-                    </div>
-                </div>
-
-                <div id="datosiso" class="bloque-recurso">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Datos ISO del Sistema</p>
-                        <p class="linea encode-sans-condensed-thin">• Administra registros base como tipos de producto, tipo de activo, tipo de existencia y tipo de unidad organizacional.</p>
-                        <p class="linea encode-sans-condensed-thin">• Configura estructuras reutilizables como frecuencia, control, gestor, medida y formato de muestra.</p>
-                        <p class="linea encode-sans-condensed-thin">• Permite personalizar el sistema según el modelo operativo y normativo de cada organización usuaria.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/dataentry.png" alt="Datos de recurso" class="aparece" />
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-    <!-- Plan de Precios
-    <section>
-        <div class="container text-center">
-            <p class="encode-sans-condensed-light text-center titulo-precios">Precios de Gineeri Servicio Inmueble
-            </p>
-            <p class="encode-sans-condensed-thin descripcion">Las suscripciones anuales incluyen soporte prioritario,
-                mantenimiento continuo y acceso anticipado a nuevas funcionalidades.</p>
-            <div class="planes-precio">
-                <div class="plan">
-                    <h3>Plan Básico</h3>
-                    <p class="precio-anual">Gratis</p>
-                    <p class="precio-mensual">Ideal para comenzar</p>
-                    <ul>
-                        <li>Hasta 5 inmuebles registrados</li>
-                        <li>Formulario estándar</li>
-                        <li>Gestión de servicios básicos</li>
-                        <li>Soporte por correo</li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="acercaDeDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Acerca de
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="acercaDeDropdown">
+                                <li><a href="../acerca-de/nosotros.html" class="dropdown-link">Nosotros</a></li>
+                            </ul>
+                        </li>
                     </ul>
-                    <button>Comenzar</button>
-                </div>
-
-                <div class="plan">
-                    <h3>Plan Profesional</h3>
-                    <p class="precio-anual">$299 USD/año</p>
-                    <p class="precio-mensual">o $34.99 USD/mes</p>
-                    <ul>
-                        <li>Inmuebles ilimitados</li>
-                        <li>Formularios configurables</li>
-                        <li>Gestión jerárquica de recursos</li>
-                        <li>Usuarios y proveedores personalizados</li>
-                        <li><strong>Soporte prioritario (solo anual)</strong></li>
-                        <li><strong>Mantenimiento y actualizaciones (solo anual)</strong></li>
-                    </ul>
-                    <button>Solicitar demo</button>
-                </div>
-
-
-                <div class="plan">
-                    <h3>Plan Empresarial</h3>
-                    <p class="precio-anual">$599 USD/año</p>
-                    <p class="precio-mensual">o $69.99 USD/mes</p>
-                    <ul>
-                        <li>Integración con sistemas externos</li>
-                        <li>Capacitación y acompañamiento</li>
-                        <li>Gestión avanzada de servicios y roles</li>
-                        <li><strong>Soporte dedicado (solo anual)</strong></li>
-                        <li><strong>Actualizaciones garantizadas (solo anual)</strong></li>
-                    </ul>
-                    <button>Contactar</button>
-                </div>
-
-                <div class="plan">
-                    <h3>Plan Premium</h3>
-                    <p class="precio-anual">$899 USD/año</p>
-                    <p class="precio-mensual">o $99.99 USD/mes</p>
-                    <ul>
-                        <li>Todo lo del Plan Empresarial</li>
-                        <li>Documentación técnica y sesiones de formación</li>
-                        <li>Infraestructura optimizada para alta disponibilidad</li>
-                        <li><strong>Roadmap compartido y soporte extendido (solo anual)</strong></li>
-                    </ul>
-                    <button>Contactar</button>
                 </div>
             </div>
-        </div>
-    </section>-->
+        </nav>
+    </header>
 
-    <section id="contacto" class="section-final">
-        <div class="container text-center">
-            <h5 class="mb-4">Contacto</h5>
-            <p>¿Quieres probar Gineeri en tu empresa o colaborar en su evolución?</p>
-            <p><strong>contacto@Gineeri.com</strong></p>
-        </div>
-    </section>
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="primer-section">
+            <div class="container">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-lg-6">
+                        <h1 class="encode-sans-condensed-semibold">Gineeri Servicio <span
+                                class="neon-gradient">ISO</span></h1>
+                        <p class="encode-sans-condensed-thin ancho-necesario">
+                            Plataforma diseñada para modelar procesos, controlar unidades de negocio y gestionar documentos conforme a estándares operativos y normativos.
+                        </p>
+                    </div>
+                    <div class="video-recurso">
+                        <video controls width="100%" poster="../Imagen/inmueblescap.png">
+                            <source src="../videos/ClipInmuebles.mp4" type="video/mp4">
+                            Tu navegador no soporta la reproducción de video.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <!-- Features Section -->
+        <section>
+            <div class="container">
+                <article>
+                    <p class="encode-sans-condensed-light text-center titulo-gestion">Gestión modular de Servicio ISO</p>
+                    <p class="encode-sans-condensed-thin text-center descripcion">Sistema orientado a la trazabilidad operativa, el control documental y la automatización de procesos conforme a la lógica de cada unidad de negocio.</p>
+
+                    <div class="feature-buttons justify-content-center">
+                        <button onclick="mostrarContenido('unidadesdenegocio')">Unidades de Negocio</button>
+                        <button onclick="mostrarContenido('procesos')">Procesos y Actividades</button>
+                        <button onclick="mostrarContenido('documentos')">Documentos y Formatos</button>
+                        <button onclick="mostrarContenido('asignaciones')">Asignaciones y Ubicación</button>
+                        <button onclick="mostrarContenido('evaluaciones')">Evaluaciones y Muestras</button>
+                        <button onclick="mostrarContenido('datosiso')">Datos ISO del Sistema</button>
+                    </div>
+
+                    <div id="contenedor-dinamico">
+                        <!-- Unidades de Negocio -->
+                        <article id="unidadesdenegocio" class="bloque-recurso activo">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Unidades de Negocio</p>
+                                <p class="linea encode-sans-condensed-thin">• Registra áreas y puestos como unidades operativas, con tipificación estructurada y lógica de control asociada.</p>
+                                <p class="linea encode-sans-condensed-thin">• Configura controles periódicos por frecuencia y formato, vinculando cada unidad a procesos y documentos.</p>
+                                <p class="linea encode-sans-condensed-thin">• Permite trazabilidad entre unidad, formato de muestra, frecuencia de control y resultados evaluativos.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/GestionDeBienesInmuebles.jpg" alt="Gestión de unidades de negocio ISO"
+                                    class="aparece" />
+                            </div>
+                        </article>
+
+                        <!-- Procesos y Actividades -->
+                        <article id="procesos" class="bloque-recurso">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Procesos y Actividades</p>
+                                <p class="linea encode-sans-condensed-thin">• Modela procesos operativos con actividades, tareas y recursos vinculados a unidades de negocio.</p>
+                                <p class="linea encode-sans-condensed-thin">• Registra productos como bienes o servicios, con tipificación detallada y control operativo asociado.</p>
+                                <p class="linea encode-sans-condensed-thin">• Permite trazabilidad entre procesos, tareas, recursos asignados y productos generados.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/modeladoderecursos.png" alt="Gestión de procesos y actividades ISO"
+                                    class="aparece" />
+                            </div>
+                        </article>
+
+                        <!-- Documentos y Formatos -->
+                        <article id="documentos" class="bloque-recurso">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Documentos y Formatos</p>
+                                <p class="linea encode-sans-condensed-thin">• Administra formatos con estructura modular: datos, opciones, valores y extensiones configurables.</p>
+                                <p class="linea encode-sans-condensed-thin">• Registra documentos vinculados a formatos, con datos estructurados y valores tipificados por tipo de atributo.</p>
+                                <p class="linea encode-sans-condensed-thin">• Permite trazabilidad entre formato, documento, dato y valor, facilitando control documental y auditoría.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/formulariosinmuebles.png" alt="Gestión documental ISO" class="aparece" />
+                            </div>
+                        </article>
+
+                        <!-- Asignaciones y Ubicación -->
+                        <article id="asignaciones" class="bloque-recurso">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Asignaciones y Ubicación Operativa</p>
+                                <p class="linea encode-sans-condensed-thin">• Registra asignaciones de trabajadores y activos, con tipificación estructurada y ubicación contextual.</p>
+                                <p class="linea encode-sans-condensed-thin">• Configura ubicaciones por unidad organizacional, fecha y vínculo operativo, permitiendo trazabilidad geográfica.</p>
+                                <p class="linea encode-sans-condensed-thin">• Permite seguimiento de activos y personal en función de ubicación, rol y control asignado.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/serviciosprogramables.png" alt="Asignaciones y ubicación ISO" class="aparece" />
+                            </div>
+                        </article>
+
+                        <!-- Evaluaciones y Muestras -->
+                        <article id="evaluaciones" class="bloque-recurso">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Evaluaciones y Muestras Operativas</p>
+                                <p class="linea encode-sans-condensed-thin">• Registra evaluaciones por unidad de negocio o producto, con gestores responsables y fecha de ejecución.</p>
+                                <p class="linea encode-sans-condensed-thin">• Administra muestras vinculadas a tareas, productos y unidades organizacionales, con trazabilidad estructurada.</p>
+                                <p class="linea encode-sans-condensed-thin">• Permite seguimiento por tipo de elemento evaluado, gestor asignado y resultados obtenidos.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/usuariosderecursos.jpg" alt="Evaluaciones y muestras ISO" class="aparece" />
+                            </div>
+                        </article>
+
+                        <!-- Datos ISO del Sistema -->
+                        <article id="datosiso" class="bloque-recurso">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Datos ISO del Sistema</p>
+                                <p class="linea encode-sans-condensed-thin">• Administra registros base como tipos de producto, tipo de activo, tipo de existencia y tipo de unidad organizacional.</p>
+                                <p class="linea encode-sans-condensed-thin">• Configura estructuras reutilizables como frecuencia, control, gestor, medida y formato de muestra.</p>
+                                <p class="linea encode-sans-condensed-thin">• Permite personalizar el sistema según el modelo operativo y normativo de cada organización usuaria.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/dataentry.png" alt="Datos del sistema ISO" class="aparece" />
+                            </div>
+                        </article>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <section id="contacto" class="section-final">
+            <div class="container text-center">
+                <h5 class="mb-4">Contacto</h5>
+                <p>¿Quieres probar Gineeri en tu empresa o colaborar en su evolución?</p>
+                <p><strong>gineeri@outlook.com</strong></p>
+            </div>
+        </section>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../theme.js"></script>
+    
     <script>
-    </script>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function () { mostrarContenido('unidadesdenegocio'); });
+        document.addEventListener("DOMContentLoaded", function () { 
+            mostrarContenido('unidadesdenegocio'); 
+        });
 
         function mostrarContenido(id) {
             // Ocultar todos los bloques
@@ -271,7 +222,7 @@
                 if (imagen) {
                     setTimeout(() => {
                         imagen.classList.add('visible-img');
-                    }, 100); // 1 segundo de retraso
+                    }, 100);
                 }
 
                 // Animar líneas secuencialmente
@@ -292,9 +243,5 @@
             }
         }
     </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../theme.js"></script>
 </body>
-
 </html>

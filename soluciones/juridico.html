@@ -1,251 +1,199 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gineeri – Framework .NET</title>
+    <title>Gineeri – Servicio Jurídico</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
 </head>
 
 <body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand neon-gradient" href="../index.html">Gineeri</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <a class="dropdown-link-unico nav-link" href="../index.html">Inicio</a>
 
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand neon-gradient" href="../index.html">Gineeri</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="documentaciónDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Soluciones
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="documentaciónDropdown">
+                                <li><a href="inmuebles.html" class="dropdown-link">Inmuebles</a></li>
+                                <li><a href="juridico.html" class="dropdown-link">Jurídico</a></li>
+                                <li><a href="iso.html" class="dropdown-link">Iso</a></li>
+                            </ul>
+                        </li>
 
-                    <a class="dropdown-link-unico nav-link" href="../index.html">Inicio</a>
+                        <a class="dropdown-link-unico nav-link" href="../partners.html">Partners</a>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="documentaciónDropdown" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Soluciones
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="documentaciónDropdown">
-                            <li><a href="inmuebles.html" class="dropdown-link">Inmuebles</a></li>
-                            <li><a href="juridico.html" class="dropdown-link">Jurídico</a></li>
-                            <li><a href="iso.html" class="dropdown-link">Iso</a></li>
-                        </ul>
-                    </li>
-
-                    <a class="dropdown-link-unico nav-link" href="../partners.html">Partners</a>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="acercaDeDropdown" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Acerca de
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="acercaDeDropdown">
-                            <li><a href="../acerca-de/nosotros.html" class="dropdown-link">Nosotros</a></li>
-                        </ul>
-                    </li>
-
-
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <section class="primer-section">
-        <div class="container">
-            <div class="row align-items-center justify-content-between">
-                <div class="col-lg-6">
-                    <h1 class="encode-sans-condensed-semibold">Gineeri Servicio <span
-                            class="neon-gradient">Jurídico</span></h1>
-                    <p class="encode-sans-condensed-thin ancho-necesario">
-                        Diseñado para organizar expedientes, vincular sujetos procesales y automatizar etapas conforme al flujo normativo de cada caso.
-                    </p>
-                </div>
-                <div class="video-recurso">
-                    <video controls width="100%" poster="../Imagen/inmueblescap.png">
-                        <source src="../videos/ClipInmuebles.mp4" type="video/mp4">
-                        Tu navegador no soporta la reproducción de video.
-                    </video>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <div class="container">
-            <p class="encode-sans-condensed-light text-center titulo-gestion">Gestión estructurada de Servicio Jurídico
-            </p>
-            <p class="encode-sans-condensed-thin text-center descripcion">Plataforma diseñada para administrar casos judiciales, expedientes, vías procesales y datos jurídicos con trazabilidad estructurada.</p>
-
-            <div class="feature-buttons justify-content-center ">
-                <button onclick="mostrarContenido('casos')">Casos Judiciales</button>
-                <button onclick="mostrarContenido('expedientes')">Expedientes</button>
-                <button onclick="mostrarContenido('viasyfases')">Vías y Fases Procesales</button>
-                <button onclick="mostrarContenido('sujetosprocesales')">Sujetos Procesales</button>
-                <button onclick="mostrarContenido('actosyresoluciones')">Actos y Resoluciones</button>
-                <button onclick="mostrarContenido('datosjuridicos')">Datos Jurídicos</button>
-            </div>
-
-            <div id="contenedor-dinamico">
-
-                <div id="casos" class="bloque-recurso activo">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Gestión de Casos Judiciales</p>
-                        <p class="linea encode-sans-condensed-thin">• Registra casos con estructura modular: datos generales, pretensiones, partes involucradas y vínculos procesales.</p>
-                        <p class="linea encode-sans-condensed-thin">• Configura el tipo de caso —normal o vinculado— y define relaciones por objeto, hecho o partes comunes.</p>
-                        <p class="linea encode-sans-condensed-thin">• Permite trazabilidad completa entre hechos, derechos invocados, actos jurídicos y carpetas asociadas.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/GestionDeBienesInmuebles.jpg" alt="Gestión de bienes inmuebles"
-                            class="aparece" />
-                    </div>
-                </div>
-
-                <div id="expedientes" class="bloque-recurso">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Administración de Expedientes</p>
-                        <p class="linea encode-sans-condensed-thin">• Crea expedientes con código único, materias vinculadas y carpetas organizadas por instancia y etapa procesal.</p>
-                        <p class="linea encode-sans-condensed-thin">• Asocia pretensiones, hechos y derechos a materias específicas, con control sobre el tipo y naturaleza del expediente.</p>
-                        <p class="linea encode-sans-condensed-thin">• Permite navegación estructurada entre componentes, facilitando análisis jurídico y gestión documental.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/modeladoderecursos.png" alt="Modelado de recursos inmobiliarios"
-                            class="aparece" />
-                    </div>
-                </div>
-
-                <div id="viasyfases" class="bloque-recurso">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Vías y Fases Procesales</p>
-                        <p class="linea encode-sans-condensed-thin">• Configura vías procedimentales con fases, actos y tareas asociadas, adaptables a cualquier tipo de proceso.</p>
-                        <p class="linea encode-sans-condensed-thin">• Define tipos de fases y actos, con códigos, nombres y carpetas de tareas procesales y procedimentales.</p>
-                        <p class="linea encode-sans-condensed-thin">• Permite generar etapas automáticamente, manteniendo coherencia entre instancia, vía y órgano jurisdiccional.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/formulariosinmuebles.png" alt="Formularios dinámicos" class="aparece" />
-                    </div>
-                </div>
-
-                <div id="sujetosprocesales" class="bloque-recurso">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Gestión de Sujetos Procesales</p>
-                        <p class="linea encode-sans-condensed-thin">• Registra personas con rol procesal —demandante, demandado, juez, fiscal— y vincúlalas a instancias específicas.</p>
-                        <p class="linea encode-sans-condensed-thin">• Organiza carpetas por instancia, permitiendo trazabilidad entre sujetos, actos y tareas asignadas.</p>
-                        <p class="linea encode-sans-condensed-thin">• Controla el acceso y la participación de cada sujeto en el flujo procesal, con validación por rol y etapa.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/serviciosprogramables.png" alt="Servicios programables" class="aparece" />
-                    </div>
-                </div>
-
-                <div id="actosyresoluciones" class="bloque-recurso">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Actos y Resoluciones Procesales</p>
-                        <p class="linea encode-sans-condensed-thin">• Registra actos procesales y procedimentales con código, tipo, nombre y carpetas de tareas y resoluciones asociadas.</p>
-                        <p class="linea encode-sans-condensed-thin">• Vincula resoluciones a actos específicos, con adjuntos estructurados y control por etapa y fase.</p>
-                        <p class="linea encode-sans-condensed-thin">• Permite seguimiento por tipo de acto, estado de resolución y tareas derivadas, con trazabilidad jurídica completa.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/usuariosderecursos.jpg" alt="Usuarios de recurso" class="aparece" />
-                    </div>
-                </div>
-
-                <div id="datosjuridicos" class="bloque-recurso">
-                    <div class="texto-recurso">
-                        <p class="linea encode-sans-condensed-extralight">Datos Jurídicos del Sistema</p>
-                        <p class="linea encode-sans-condensed-thin">• Administra registros base como tipos de procesos, órganos jurisdiccionales, roles procesales y materias de expediente.</p>
-                        <p class="linea encode-sans-condensed-thin">• Configura derechos invocados, actos jurídicos, tipos de tareas y fases, con estructura reutilizable y validación técnica.</p>
-                        <p class="linea encode-sans-condensed-thin">• Permite personalizar el sistema según el marco normativo y operativo de cada entidad usuaria.</p>
-                    </div>
-                    <div class="imagen-recurso">
-                        <img src="../Imagen/dataentry.png" alt="Datos de recurso" class="aparece" />
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-    <!-- Plan de Precios
-    <section>
-        <div class="container text-center">
-            <p class="encode-sans-condensed-light text-center titulo-precios">Precios de Gineeri Servicio Inmueble
-            </p>
-            <p class="encode-sans-condensed-thin descripcion">Las suscripciones anuales incluyen soporte prioritario,
-                mantenimiento continuo y acceso anticipado a nuevas funcionalidades.</p>
-            <div class="planes-precio">
-                <div class="plan">
-                    <h3>Plan Básico</h3>
-                    <p class="precio-anual">Gratis</p>
-                    <p class="precio-mensual">Ideal para comenzar</p>
-                    <ul>
-                        <li>Hasta 5 inmuebles registrados</li>
-                        <li>Formulario estándar</li>
-                        <li>Gestión de servicios básicos</li>
-                        <li>Soporte por correo</li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="acercaDeDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Acerca de
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="acercaDeDropdown">
+                                <li><a href="../acerca-de/nosotros.html" class="dropdown-link">Nosotros</a></li>
+                            </ul>
+                        </li>
                     </ul>
-                    <button>Comenzar</button>
-                </div>
-
-                <div class="plan">
-                    <h3>Plan Profesional</h3>
-                    <p class="precio-anual">$299 USD/año</p>
-                    <p class="precio-mensual">o $34.99 USD/mes</p>
-                    <ul>
-                        <li>Inmuebles ilimitados</li>
-                        <li>Formularios configurables</li>
-                        <li>Gestión jerárquica de recursos</li>
-                        <li>Usuarios y proveedores personalizados</li>
-                        <li><strong>Soporte prioritario (solo anual)</strong></li>
-                        <li><strong>Mantenimiento y actualizaciones (solo anual)</strong></li>
-                    </ul>
-                    <button>Solicitar demo</button>
-                </div>
-
-
-                <div class="plan">
-                    <h3>Plan Empresarial</h3>
-                    <p class="precio-anual">$599 USD/año</p>
-                    <p class="precio-mensual">o $69.99 USD/mes</p>
-                    <ul>
-                        <li>Integración con sistemas externos</li>
-                        <li>Capacitación y acompañamiento</li>
-                        <li>Gestión avanzada de servicios y roles</li>
-                        <li><strong>Soporte dedicado (solo anual)</strong></li>
-                        <li><strong>Actualizaciones garantizadas (solo anual)</strong></li>
-                    </ul>
-                    <button>Contactar</button>
-                </div>
-
-                <div class="plan">
-                    <h3>Plan Premium</h3>
-                    <p class="precio-anual">$899 USD/año</p>
-                    <p class="precio-mensual">o $99.99 USD/mes</p>
-                    <ul>
-                        <li>Todo lo del Plan Empresarial</li>
-                        <li>Documentación técnica y sesiones de formación</li>
-                        <li>Infraestructura optimizada para alta disponibilidad</li>
-                        <li><strong>Roadmap compartido y soporte extendido (solo anual)</strong></li>
-                    </ul>
-                    <button>Contactar</button>
                 </div>
             </div>
-        </div>
-    </section>-->
+        </nav>
+    </header>
 
-    <section id="contacto" class="section-final">
-        <div class="container text-center">
-            <h5 class="mb-4">Contacto</h5>
-            <p>¿Quieres probar Gineeri en tu empresa o colaborar en su evolución?</p>
-            <p><strong>contacto@Gineeri.com</strong></p>
-        </div>
-    </section>
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="primer-section">
+            <div class="container">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-lg-6">
+                        <h1 class="encode-sans-condensed-semibold">Gineeri Servicio <span
+                                class="neon-gradient">Jurídico</span></h1>
+                        <p class="encode-sans-condensed-thin ancho-necesario">
+                            Diseñado para organizar expedientes, vincular sujetos procesales y automatizar etapas conforme al flujo normativo de cada caso.
+                        </p>
+                    </div>
+                    <div class="video-recurso">
+                        <video controls width="100%" poster="../Imagen/inmueblescap.png">
+                            <source src="../videos/ClipInmuebles.mp4" type="video/mp4">
+                            Tu navegador no soporta la reproducción de video.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <!-- Features Section -->
+        <section>
+            <div class="container">
+                <article>
+                    <p class="encode-sans-condensed-light text-center titulo-gestion">Gestión estructurada de Servicio Jurídico</p>
+                    <p class="encode-sans-condensed-thin text-center descripcion">Plataforma diseñada para administrar casos judiciales, expedientes, vías procesales y datos jurídicos con trazabilidad estructurada.</p>
+
+                    <div class="feature-buttons justify-content-center">
+                        <button onclick="mostrarContenido('casos')">Casos Judiciales</button>
+                        <button onclick="mostrarContenido('expedientes')">Expedientes</button>
+                        <button onclick="mostrarContenido('viasyfases')">Vías y Fases Procesales</button>
+                        <button onclick="mostrarContenido('sujetosprocesales')">Sujetos Procesales</button>
+                        <button onclick="mostrarContenido('actosyresoluciones')">Actos y Resoluciones</button>
+                        <button onclick="mostrarContenido('datosjuridicos')">Datos Jurídicos</button>
+                    </div>
+
+                    <div id="contenedor-dinamico">
+                        <!-- Casos Judiciales -->
+                        <article id="casos" class="bloque-recurso activo">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Gestión de Casos Judiciales</p>
+                                <p class="linea encode-sans-condensed-thin">• Registra casos con estructura modular: datos generales, pretensiones, partes involucradas y vínculos procesales.</p>
+                                <p class="linea encode-sans-condensed-thin">• Configura el tipo de caso —normal o vinculado— y define relaciones por objeto, hecho o partes comunes.</p>
+                                <p class="linea encode-sans-condensed-thin">• Permite trazabilidad completa entre hechos, derechos invocados, actos jurídicos y carpetas asociadas.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/GestionDeBienesInmuebles.jpg" alt="Gestión de casos judiciales"
+                                    class="aparece" />
+                            </div>
+                        </article>
+
+                        <!-- Expedientes -->
+                        <article id="expedientes" class="bloque-recurso">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Administración de Expedientes</p>
+                                <p class="linea encode-sans-condensed-thin">• Crea expedientes con código único, materias vinculadas y carpetas organizadas por instancia y etapa procesal.</p>
+                                <p class="linea encode-sans-condensed-thin">• Asocia pretensiones, hechos y derechos a materias específicas, con control sobre el tipo y naturaleza del expediente.</p>
+                                <p class="linea encode-sans-condensed-thin">• Permite navegación estructurada entre componentes, facilitando análisis jurídico y gestión documental.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/modeladoderecursos.png" alt="Administración de expedientes"
+                                    class="aparece" />
+                            </div>
+                        </article>
+
+                        <!-- Vías y Fases Procesales -->
+                        <article id="viasyfases" class="bloque-recurso">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Vías y Fases Procesales</p>
+                                <p class="linea encode-sans-condensed-thin">• Configura vías procedimentales con fases, actos y tareas asociadas, adaptables a cualquier tipo de proceso.</p>
+                                <p class="linea encode-sans-condensed-thin">• Define tipos de fases y actos, con códigos, nombres y carpetas de tareas procesales y procedimentales.</p>
+                                <p class="linea encode-sans-condensed-thin">• Permite generar etapas automáticamente, manteniendo coherencia entre instancia, vía y órgano jurisdiccional.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/formulariosinmuebles.png" alt="Vías y fases procesales" class="aparece" />
+                            </div>
+                        </article>
+
+                        <!-- Sujetos Procesales -->
+                        <article id="sujetosprocesales" class="bloque-recurso">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Gestión de Sujetos Procesales</p>
+                                <p class="linea encode-sans-condensed-thin">• Registra personas con rol procesal —demandante, demandado, juez, fiscal— y vincúlalas a instancias específicas.</p>
+                                <p class="linea encode-sans-condensed-thin">• Organiza carpetas por instancia, permitiendo trazabilidad entre sujetos, actos y tareas asignadas.</p>
+                                <p class="linea encode-sans-condensed-thin">• Controla el acceso y la participación de cada sujeto en el flujo procesal, con validación por rol y etapa.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/serviciosprogramables.png" alt="Gestión de sujetos procesales" class="aparece" />
+                            </div>
+                        </article>
+
+                        <!-- Actos y Resoluciones -->
+                        <article id="actosyresoluciones" class="bloque-recurso">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Actos y Resoluciones Procesales</p>
+                                <p class="linea encode-sans-condensed-thin">• Registra actos procesales y procedimentales con código, tipo, nombre y carpetas de tareas y resoluciones asociadas.</p>
+                                <p class="linea encode-sans-condensed-thin">• Vincula resoluciones a actos específicos, con adjuntos estructurados y control por etapa y fase.</p>
+                                <p class="linea encode-sans-condensed-thin">• Permite seguimiento por tipo de acto, estado de resolución y tareas derivadas, con trazabilidad jurídica completa.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/usuariosderecursos.jpg" alt="Actos y resoluciones procesales" class="aparece" />
+                            </div>
+                        </article>
+
+                        <!-- Datos Jurídicos -->
+                        <article id="datosjuridicos" class="bloque-recurso">
+                            <div class="texto-recurso">
+                                <p class="linea encode-sans-condensed-extralight">Datos Jurídicos del Sistema</p>
+                                <p class="linea encode-sans-condensed-thin">• Administra registros base como tipos de procesos, órganos jurisdiccionales, roles procesales y materias de expediente.</p>
+                                <p class="linea encode-sans-condensed-thin">• Configura derechos invocados, actos jurídicos, tipos de tareas y fases, con estructura reutilizable y validación técnica.</p>
+                                <p class="linea encode-sans-condensed-thin">• Permite personalizar el sistema según el marco normativo y operativo de cada entidad usuaria.</p>
+                            </div>
+                            <div class="imagen-recurso">
+                                <img src="../Imagen/dataentry.png" alt="Datos jurídicos del sistema" class="aparece" />
+                            </div>
+                        </article>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <section id="contacto" class="section-final">
+            <div class="container text-center">
+                <h5 class="mb-4">Contacto</h5>
+                <p>¿Quieres probar Gineeri en tu empresa o colaborar en su evolución?</p>
+                <p><strong>gineeri@outlook.com</strong></p>
+            </div>
+        </section>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../theme.js"></script>
+    
     <script>
-    </script>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function () { mostrarContenido('casos'); });
+        document.addEventListener("DOMContentLoaded", function () { 
+            mostrarContenido('casos'); 
+        });
 
         function mostrarContenido(id) {
             // Ocultar todos los bloques
@@ -274,7 +222,7 @@
                 if (imagen) {
                     setTimeout(() => {
                         imagen.classList.add('visible-img');
-                    }, 100); // 1 segundo de retraso
+                    }, 100);
                 }
 
                 // Animar líneas secuencialmente
@@ -295,9 +243,5 @@
             }
         }
     </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../theme.js"></script>
 </body>
-
 </html>

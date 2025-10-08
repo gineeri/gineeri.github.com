@@ -82,3 +82,46 @@ function resetToSystemTheme() {
   localStorage.removeItem('user-theme');
   loadTheme();
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Solución nuclear - Reemplazar completamente el comportamiento
+document.addEventListener('DOMContentLoaded', function() {
+    const dropdownToggles = document.querySelectorAll('#documentaciónDropdown, #acercaDeDropdown');
+    
+    dropdownToggles.forEach(toggle => {
+        // Reemplazar el elemento completo
+        const newToggle = toggle.cloneNode(true);
+        toggle.parentNode.replaceChild(newToggle, toggle);
+        
+        newToggle.addEventListener('click', function(e) {
+            const dropdownMenu = this.nextElementSibling;
+            const isOpen = dropdownMenu.style.display === 'block';
+            
+            // Ocultar todos los dropdowns
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                menu.style.display = 'none';
+            });
+            
+            // Mostrar/ocultar este
+            if (!isOpen) {
+                dropdownMenu.style.display = 'block';
+            }
+            
+            e.preventDefault();
+            return false;
+        });
+    });
+});

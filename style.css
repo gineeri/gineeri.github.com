@@ -63,7 +63,6 @@ body::before {
     animation: gradientShift 6s ease infinite;
   }
   
-  
   .plan {
     border: 2px solid var(--accent-color);
     border-color: var(--accent-color);
@@ -236,6 +235,29 @@ nav {
   100% { background-position: 0% 50%; }
 }
 
+/* Cambiar color del menú hamburguesa */
+.navbar-toggler {
+    border-color: var(--border-color) !important;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2366C1FF' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.1rem var(--accent-color) !important;
+}
+
+/* Animación suave para el despliegue del menú */
+.navbar-collapse {
+    transition: all 0.4s ease-in-out;
+}
+
+.navbar-collapse.collapsing {
+    transition: height 0.4s ease-in-out;
+}
+
+
 /* MENÚS DESPLEGABLES */
 .dropdown-menu {
   border-radius: 6px;
@@ -347,16 +369,18 @@ nav {
 }
 
 .index-encabezado-descripcion {
-  font-size: 1.5rem;
-  margin: 12px 0px 0px 0px;
+  font-size: clamp(1rem, 1.3vw, 1.3rem);
+  line-height: 1.6;
+  margin: 1rem 0px 0px 0px;
   color: var(--text-secondary);
 }
 
 .novalink-title {
-  font-size: 2.5rem;
-  line-height: 1.2;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.3;
   padding-right: 2rem;
   color: var(--text-primary);
+  font-weight: 700;
 }
 
 .novalink-description {
@@ -366,17 +390,35 @@ nav {
   color: var(--text-secondary);
 }
 
+/* Ajustes para dispositivos móviles */
 @media (max-width: 992px) {
   .novalink-title {
-    font-size: 2rem;
-  }
-  
-  .novalink-description {
-    font-size: 1.1rem;
-  }
-  
-  .novalink-section .row {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    padding-right: 0;
     text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .index-encabezado-descripcion {
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    text-align: center;
+    margin: 1rem 0px;
+  }
+  
+  .row.align-items-center.justify-content-between {
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .novalink-title {
+    font-size: 1.6rem;
+    line-height: 1.4;
+  }
+  
+  .index-encabezado-descripcion {
+    font-size: 1rem;
+    line-height: 1.7;
   }
 }
 
@@ -412,7 +454,7 @@ nav {
 }
 
 .feature-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-2px);
   box-shadow: 0 10px 25px var(--shadow-color);
 }
 
@@ -889,58 +931,79 @@ nav {
   transform: scale(1.01);
 }
 
+/* Centrado para la sección Hero de Partners */
+.primer-section .row.align-items-center {
+    align-items: center !important;
+    min-height: 70vh;
+}
+
+.primer-section .col-lg-7 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.primer-section h1.encode-sans-condensed-semibold {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.primer-section .encode-sans-condensed-thin.ancho-necesario {
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    line-height: 1.6;
+    max-width: 90%;
+    text-align: left;
+}
+
 .imagen-partner-inicio {
-  flex: 1 1 35%;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  justify-content: flex-end;
-  align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
 }
 
 .imagenes-superiores {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
 }
 
-.imagen-partner-inicio1 {
-  margin-right: 6px;
-  width: 216px;
-  height: 270px;
-  object-fit: cover;
-  border-radius: 25%;
-  box-shadow: 0 0 10px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease;
-  opacity: 80%;
-}
-
+.imagen-partner-inicio1,
 .imagen-partner-inicio2 {
-  margin-left: 6px;
-  width: 216px;
-  height: 270px;
-  object-fit: cover;
-  border-radius: 25%;
-  box-shadow: 0 0 10px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease;
-  opacity: 80%;
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20%;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.imagen-partner-inicio1:hover,
+.imagen-partner-inicio2:hover {
+    transform: scale(1.05);
 }
 
 .imagen-partner-inicio-bottom {
-  flex: 1 1 100%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
+    display: flex;
+    justify-content: center;
+    width: 100%;
 }
 
 .imagen-partner-inicio3 {
-  width: 456px;
-  height: 270px;
-  object-fit: cover;
-  border-radius: 25%;
-  box-shadow: 0 0 10px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease;
-  opacity: 80%;
+    width: 420px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20%;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.imagen-partner-inicio3:hover {
+    transform: scale(1.05);
 }
 
 .card-partner {
@@ -1044,4 +1107,284 @@ nav {
 @keyframes girar {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+/* Sección ¿Por qué Gineeri? */
+.bullet-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease-out forwards;
+  padding: 0 20px;
+}
+
+.bullet-line:nth-child(2) { animation-delay: 0.2s; }
+.bullet-line:nth-child(3) { animation-delay: 0.4s; }
+.bullet-line:nth-child(4) { animation-delay: 0.6s; }
+.bullet-line:nth-child(5) { animation-delay: 0.8s; }
+
+.bullet-dot {
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  margin-bottom: 12px;
+  box-shadow: 0 0 12px var(--accent-color);
+  animation: pulse 2s infinite;
+}
+
+.bullet-text h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.bullet-text p {
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Título principal */
+.bullet-line:first-child h1 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3rem;
+  text-align: center;
+  position: relative;
+}
+
+.bullet-line:first-child h1::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--accent-color);
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 12px var(--accent-color); }
+  50% { box-shadow: 0 0 24px var(--accent-color); }
+  100% { box-shadow: 0 0 12px var(--accent-color); }
+}
+
+/* Separación lateral para toda la página en móviles */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  
+  .container-md {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  
+  /* Asegurar que las secciones también tengan padding */
+  section {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  
+  .primer-section {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  
+  .section-final {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  
+  /* Contenedores específicos */
+  .contenedor-contenido-total {
+    padding: 0 15px;
+  }
+  
+  .columna-partner {
+    padding: 40px 15px;
+  }
+  
+  .contenedor-recuadros {
+    padding: 2rem 15px;
+  }
+  
+  /* Ajustes específicos para la sección ¿Por qué Gineeri? */
+  .bullet-line {
+    padding: 0 15px;
+    margin-bottom: 2rem;
+  }
+  
+  .bullet-text h3 {
+    font-size: 1.3rem;
+  }
+  
+  .bullet-text p {
+    font-size: 1rem;
+  }
+  
+  .bullet-line:first-child h1 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+  
+  /* Centrado para la sección Hero de Partners en móviles */
+  .primer-section .row.align-items-center {
+      text-align: center;
+      gap: 3rem;
+  }
+  
+  .primer-section h1.encode-sans-condensed-semibold {
+      text-align: center;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+  }
+  
+  .primer-section .encode-sans-condensed-thin.ancho-necesario {
+      text-align: center;
+      max-width: 100%;
+      margin: 0 auto;
+  }
+  
+  .imagen-partner-inicio {
+      order: -1;
+      margin-bottom: 2rem;
+  }
+  
+  .imagen-partner-inicio1,
+  .imagen-partner-inicio2 {
+      width: 180px;
+      height: 220px;
+  }
+  
+  .imagen-partner-inicio3 {
+      width: 380px;
+      height: 220px;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  
+  .container-md {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  
+  section {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  
+  .primer-section {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  
+  .section-final {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  
+  .contenedor-contenido-total {
+    padding: 0 12px;
+  }
+  
+  .columna-partner {
+    padding: 40px 12px;
+  }
+  
+  .contenedor-recuadros {
+    padding: 2rem 12px;
+  }
+  
+  /* Ajustes específicos para la sección ¿Por qué Gineeri? */
+  .bullet-line {
+    padding: 0 12px;
+  }
+  
+  .bullet-text h3 {
+    font-size: 1.2rem;
+  }
+  
+  .bullet-text p {
+    font-size: 0.95rem;
+  }
+  
+  .bullet-line:first-child h1 {
+    font-size: 1.6rem;
+  }
+  
+  /* Centrado para la sección Hero de Partners en móviles pequeños */
+  .primer-section {
+      padding-top: 150px;
+      padding-bottom: 100px;
+  }
+  
+  .primer-section h1.encode-sans-condensed-semibold {
+      font-size: 1.8rem;
+      line-height: 1.3;
+  }
+  
+  .primer-section .encode-sans-condensed-thin.ancho-necesario {
+      font-size: 1.1rem;
+  }
+  
+  .imagenes-superiores {
+      gap: 0.5rem;
+  }
+  
+  .imagen-partner-inicio1,
+  .imagen-partner-inicio2 {
+      width: 140px;
+      height: 180px;
+  }
+  
+  .imagen-partner-inicio3 {
+      width: 300px;
+      height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .primer-section h1.encode-sans-condensed-semibold {
+      font-size: 1.6rem;
+  }
+  
+  .primer-section .encode-sans-condensed-thin.ancho-necesario {
+      font-size: 1rem;
+  }
+  
+  .imagen-partner-inicio1,
+  .imagen-partner-inicio2 {
+      width: 120px;
+      height: 150px;
+  }
+  
+  .imagen-partner-inicio3 {
+      width: 260px;
+      height: 150px;
+  }
 }
