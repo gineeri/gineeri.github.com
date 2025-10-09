@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gineeri – Framework .NET</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand neon-gradient" href="../index.html">Gineeri</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+
+                    <a class="dropdown-link-unico nav-link" href="../index.html">Inicio</a>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="documentaciónDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Soluciones
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="documentaciónDropdown">
+                            <li><a href="inmuebles.html" class="dropdown-link">Inmuebles</a></li>
+                            <li><a href="juridico.html" class="dropdown-link">Jurídico</a></li>
+                            <li><a href="iso.html" class="dropdown-link">Iso</a></li>
+                            <li><a href="inventario.html" class="dropdown-link">Inventario</a></li>
+                            <li><a href="salud-ocupacional.html" class="dropdown-link">Salud ocupacional</a></li>
+                            <li><a href="remuneraciones.html" class="dropdown-link">Remuneraciones</a></li>
+                            <li><a href="libro-de-reclamaciones.html" class="dropdown-link">Libro de reclamaciones</a></li>
+                        </ul>
+                    </li>
+
+                    <a class="dropdown-link-unico nav-link" href="../partners.html">Partners</a>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="acercaDeDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Acerca de
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="acercaDeDropdown">
+                            <li><a href="../acerca-de/nosotros.html" class="dropdown-link">Nosotros</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mantenimiento">
+        <div class="loader"></div>
+        <h2 class="titulo-mantenimiento">Esta sección está en mantenimiento</h2>
+        <p class="texto-mantenimiento">Estamos trabajando para ofrecerte una mejor experiencia. Vuelve pronto.</p>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () { mostrarContenido('inmuebles'); });
+
+        function mostrarContenido(id) {
+            // Ocultar todos los bloques
+            const bloques = document.querySelectorAll('.bloque-recurso');
+            bloques.forEach(b => {
+                b.classList.remove('activo');
+
+                // Ocultar líneas
+                const lineas = b.querySelectorAll('.linea');
+                lineas.forEach(l => l.classList.remove('visible'));
+
+                // Ocultar imagen animada
+                const imagen = b.querySelector('.imagen-recurso img.aparece');
+                if (imagen) {
+                    imagen.classList.remove('visible-img');
+                }
+            });
+
+            // Mostrar el bloque seleccionado
+            const seleccionado = document.getElementById(id);
+            if (seleccionado) {
+                seleccionado.classList.add('activo');
+
+                // Activar imagen con retraso
+                const imagen = seleccionado.querySelector('.imagen-recurso img.aparece');
+                if (imagen) {
+                    setTimeout(() => {
+                        imagen.classList.add('visible-img');
+                    }, 100); // 1 segundo de retraso
+                }
+
+                // Animar líneas secuencialmente
+                const lineas = seleccionado.querySelectorAll('.linea');
+                lineas.forEach((linea, i) => {
+                    setTimeout(() => {
+                        linea.classList.add('visible');
+                    }, i * 300);
+                });
+            }
+
+            // Actualizar botón activo
+            const botones = document.querySelectorAll('.feature-buttons button');
+            botones.forEach(btn => btn.classList.remove('activo-boton'));
+            const botonActivo = document.querySelector(`button[onclick*="${id}"]`);
+            if (botonActivo) {
+                botonActivo.classList.add('activo-boton');
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../theme.js"></script>
+</body>
+
+</html>
