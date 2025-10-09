@@ -96,7 +96,6 @@ function resetToSystemTheme() {
 
 
 
-
 // Solución nuclear - Reemplazar completamente el comportamiento
 document.addEventListener('DOMContentLoaded', function() {
     const dropdownToggles = document.querySelectorAll('#documentaciónDropdown, #acercaDeDropdown');

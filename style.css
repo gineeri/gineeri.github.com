@@ -162,7 +162,7 @@ html {
 
 /* ESTRUCTURA GENERAL */
 .primer-section {
-  padding-top: 212px;
+  padding-top: 242px;
   padding-bottom: 180px;
   border-bottom: 1px solid var(--border-color);
   border-top: 1px solid var(--border-color);
@@ -176,8 +176,8 @@ section {
 }
 
 .section-final {
-  padding-top: 40px;
-  padding-bottom: 40px;
+  padding-top: 32px;
+  padding-bottom: 32px;
 }
 
 .container-md {
@@ -201,6 +201,8 @@ section p {
 }
 
 /* NAVEGACIÓN */
+
+
 nav {
   position: fixed;
   width: 100%;
@@ -257,8 +259,8 @@ nav {
     transition: height 0.4s ease-in-out;
 }
 
-
 /* MENÚS DESPLEGABLES */
+
 .dropdown-menu {
   border-radius: 6px;
   box-shadow: 0 4px 12px var(--shadow-color);
@@ -363,7 +365,7 @@ nav {
 
 /*Inicio*/
 .index-encabezado-texto {
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 1.3vw, 1.3rem);  
   margin: 32px 0px;
   color: var(--text-secondary);
 }
@@ -423,7 +425,7 @@ nav {
 }
 
 .text-giant {
-  font-size: clamp(2rem, 4vw, 6rem);
+  font-size: clamp(3rem, 4vw, 6rem);
   line-height: 1.3;
   display: block;
   color: var(--text-secondary);
@@ -818,10 +820,6 @@ nav {
   color: #fff;
 }
 
-.descripcion {
-  margin: 0 0 48px 0;
-}
-
 .bloque-recurso {
   display: none;
   flex-wrap: wrap;
@@ -934,7 +932,6 @@ nav {
 /* Centrado para la sección Hero de Partners */
 .primer-section .row.align-items-center {
     align-items: center !important;
-    min-height: 70vh;
 }
 
 .primer-section .col-lg-7 {
@@ -1022,6 +1019,11 @@ nav {
 
 .card-partner:hover {
   box-shadow: 0 3px 12px var(--shadow-color);
+}
+
+.partner-encabezado-texto{
+  font-size: clamp(1rem, 1.3vw, 1.3rem);
+  color: var(--text-secondary);
 }
 
 .contenedor-recuadros {
@@ -1191,29 +1193,29 @@ nav {
 /* Separación lateral para toda la página en móviles */
 @media (max-width: 768px) {
   .container {
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
   
   .container-md {
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
   
   /* Asegurar que las secciones también tengan padding */
   section {
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
   
   .primer-section {
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
   
   .section-final {
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
   
   /* Contenedores específicos */
@@ -1226,7 +1228,7 @@ nav {
   }
   
   .contenedor-recuadros {
-    padding: 2rem 15px;
+    padding: 2rem 0px;
   }
   
   /* Ajustes específicos para la sección ¿Por qué Gineeri? */
@@ -1267,7 +1269,6 @@ nav {
   
   .imagen-partner-inicio {
       order: -1;
-      margin-bottom: 2rem;
   }
   
   .imagen-partner-inicio1,
@@ -1296,6 +1297,8 @@ nav {
   section {
     padding-left: 12px;
     padding-right: 12px;
+    padding-top: 95px;
+    padding-bottom: 95px;
   }
   
   .primer-section {
@@ -1340,7 +1343,7 @@ nav {
   /* Centrado para la sección Hero de Partners en móviles pequeños */
   .primer-section {
       padding-top: 150px;
-      padding-bottom: 100px;
+      padding-bottom: 95px;
   }
   
   .primer-section h1.encode-sans-condensed-semibold {
