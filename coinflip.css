@@ -1,0 +1,702 @@
+/*COINFLIP*/
+.coinflip-header {
+  background-color: var(--color-bg-dark);
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.coinflip-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coinflip-back,
+.coinflip-guide {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.coinflip-back:hover,
+.coinflip-guide:hover {
+  color: var(--color-accent);
+}
+
+.coinflip-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.coin-icon {
+  font-size: 1.2rem;
+}
+
+.coinflip-title h2 {
+  font-size: 1.3rem;
+  color: var(--color-accent);
+  margin: 0;
+}
+
+.coinara-juego {
+  background-color: var(--color-bg-dark);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.juego-grid {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: 1.3rem;
+}
+
+.panel-apuesta {
+  background-color: var(--color-bg-light);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.panel-apuesta h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0;
+  margin-top: 0;
+  color: var(--color-text-light);
+}
+
+.valor-neto {
+  color: var(--color-accent);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.valor-neto.negativo {
+  color: #ff4c4c;
+}
+
+.valor-neto.positivo {
+  color: var(--color-accent);
+}
+
+.input-apuesta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.input-apuesta span {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.input-apuesta input {
+  width: 80px;
+  padding: 0.5rem;
+  background-color: var(--color-bg-medium);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.ajustes-apuesta {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ajuste {
+  background-color: var(--color-bg-medium);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.ajuste:hover {
+  background-color: var(--color-accent);
+  color: black;
+}
+
+.ajuste.deshabilitado,
+#monto-apuesta.deshabilitado {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: default;
+}
+
+.bloque-interactivo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.bloque-interactivo h3 {
+  font-size: 1.3rem;
+  color: var(--color-text-light);
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.botones-lado {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-cara,
+.btn-cruz {
+  flex: 1;
+  background-color: var(--color-bg-medium);
+  border: none;
+  border-radius: 6px;
+  padding: 1.5rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #fff;
+  transition: background-color 0.2s ease;
+  flex-direction: column;
+}
+
+.btn-cara img,
+.btn-cruz img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.btn-cara:hover {
+  background-color: #f0ac5c;
+  color: black;
+}
+
+.btn-cruz:hover {
+  background-color: #CC862D;
+  color: black;
+}
+
+.btn-retirar {
+  background-color: var(--color-accent);
+  color: black;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn-retirar:hover {
+  transform: scale(1.03);
+}
+
+.btn-retirar.deshabilitado {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: default;
+}
+
+.btn-retirar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-cara.deshabilitado,
+.btn-cruz.deshabilitado {
+  pointer-events: none;
+  cursor: default;
+  opacity: 0.5;
+  transition: none;
+}
+
+.btn-cara:not(.deshabilitado):hover,
+.btn-cruz:not(.deshabilitado):hover {
+  transform: scale(1.03);
+  cursor: pointer;
+}
+
+.bloque-historial {
+  padding: 1rem;
+  background-color: var(--color-bg-medium);
+  border-radius: 8px;
+  color: var(--color-text-light);
+}
+
+.bloque-historial {
+  background-color: var(--color-bg-medium);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+  font-family: 'Segoe UI', sans-serif;
+  color: var(--color-text-light);
+  margin-top: 1rem;
+}
+
+.bloque-historial h4 {
+  font-size: 1rem;
+  margin-top: 0.2rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  color: var(--color-accent);
+}
+
+.lista-apuestas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lista-apuestas .entrada-apuesta {
+  font-size: 0.9rem;
+  background-color: #353535;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: bold;
+  display: inline-block;
+  color: #cdd9e5;
+}
+
+.lista-apuestas .placeholder {
+  font-size: 0.9rem;
+  background-color: #353535;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: bold;
+  display: inline-block;
+  color: #cdd9e5;
+}
+
+.monto-ganado {
+  color: #f5a745;
+  /* cobre brillante */
+  font-weight: bold;
+}
+
+.panel-juego {
+  background-color: var(--color-bg-light);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.alerta-retiro {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(34, 34, 34, 0.9);
+  border: 2px solid var(--color-accent);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 10;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(245, 167, 69, 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.alerta-retiro.visible {
+  opacity: 1;
+}
+
+.alerta-retiro .coeficiente {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--color-accent);
+}
+
+.divisor-retiro {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 0.4rem 0;
+}
+
+.alerta-retiro .monto {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-accent);
+  margin-top: 0.3rem;
+}
+
+@keyframes entrada-alerta {
+  0% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.02);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.alerta-retiro.visible {
+  animation: entrada-alerta 0.6s ease-out;
+}
+
+.juego-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--color-bg-medium);
+}
+
+.multiplicadores-wrapper {
+  width: 100%;
+  max-width: 912px;
+  margin: 0 0;
+  overflow: hidden;
+  position: relative;
+    padding-bottom: 1rem;
+}
+
+.multiplicadores {
+  display: flex;
+  flex-direction: row;
+  gap: 0.6rem;
+  transition: transform 0.3s ease;
+  will-change: transform;
+  flex-wrap: nowrap;
+  width: 912px;
+}
+
+
+.multiplicadores span {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+
+.multiplicadores span.animado {
+  animation: entradaCoeficiente 0.3s ease-out;
+}
+
+
+.multiplicadores .victoria {
+  background-color: var(--color-bg-medium);
+  color: var(--color-text-light);
+}
+
+.multiplicadores .derrota {
+  background-color: var(--color-bg-medium);
+  color: var(--color-text-light);
+}
+
+.multiplicadores .cara-win {
+  background-color: #f0ac5c;
+  color: #0b1220;
+}
+
+.multiplicadores .cruz-win {
+  background-color: #CC862D;
+  color: #0b1220;
+
+}
+
+.multiplicadores .loss {
+  background-color: var(--color-bg-medium);
+  color: #cdd9e5;
+
+}
+
+.multiplicadores .placeholder {
+  color: #888;
+  font-weight: bold;
+  text-align: center;
+}
+
+.juego-contenido {
+  padding: 7rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-lateral {
+  background-color: var(--color-bg-medium);
+  padding: 1.4rem 1.4rem;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  width: 120px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.izquierda {
+  margin-right: auto;
+}
+
+.derecha {
+  margin-left: auto;
+}
+
+.moneda {
+  width: 230px;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 2s ease;
+  transform: rotateY(0deg);
+}
+
+@keyframes giro-suave-cara {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotateY(900deg) scale(1.3);
+    /* acercamiento */
+  }
+
+  100% {
+    transform: rotateY(1260deg) scale(1);
+    /* caída más corta */
+  }
+}
+
+@keyframes giro-suave-cruz {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotateY(720deg) scale(1.3);
+    /* acercamiento */
+  }
+
+  100% {
+    transform: rotateY(1080deg) scale(1);
+    /* caída más corta */
+  }
+}
+
+.moneda.giro-cara {
+  animation: giro-suave-cara 2s ease-out forwards;
+}
+
+.moneda.giro-cruz {
+  animation: giro-suave-cruz 2s ease-out forwards;
+}
+
+.cara,
+.cruz {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cara {
+  transform: rotateY(0deg);
+}
+
+.cruz {
+  transform: rotateY(180deg);
+}
+
+.cara img,
+.cruz img {
+  width: 230px;
+  height: 230px;
+}
+
+
+.coinflip-barra {
+  border-radius: 10px;
+  color: var(--color-text-light);
+  font-family: 'Segoe UI', sans-serif;
+  margin: auto;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.coinflip-barra:hover {
+  opacity: 0.8;
+}
+
+.coinflip-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coinflip-izquierda {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.coinflip-izquierda h2 {
+  color: var(--color-text-light);
+  font-size: 1.4rem;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.coinflip-icono {
+  font-size: 1.2rem;
+  color: var(--color-accent);
+}
+
+.coinflip-contenido {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+
+.coinflip-contenido.mostrar {
+  max-height: 1000px;
+  /* ajusta según el contenido real */
+  opacity: 1;
+}
+
+.coinflip-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  /* imagen a la izquierda, texto a la derecha */
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.5rem 1.5rem 1rem 1.5rem;
+  background-color: var(--color-bg-dark);
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+  color: var(--color-text-light);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.coinflip-imagen-wrapper {
+  display: flex;
+  justify-content: start;
+}
+
+.coinflip-imagen {
+  width: 120px;
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.coinflip-texto {
+  text-align: left;
+}
+
+.coinflip-texto p {
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+}
+
+.coinflip-texto {
+  font-size: 1rem;
+  color: var(--color-text-light);
+}
+
+.indicador-saldo-neto {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--color-text-light);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.alerta-apuesta {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background-color: #2c2c2c;
+  border-left: 4px solid #f5a745;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+  font-size: 0.95rem;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 300px;
+  max-width: 90vw;
+}
+
+.alerta-apuesta .icono-alerta {
+  margin-right: 0.75rem;
+  font-size: 1.2rem;
+  color: #f5a745;
+}
+
+.alerta-apuesta .mensaje-alerta strong {
+  color: #f5a745;
+}
+
+.cerrar-alerta {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.alerta-apuesta.hidden {
+  display: none;
+  opacity: 0;
+}
+
+.alerta-apuesta.visible {
+  display: flex;
+}

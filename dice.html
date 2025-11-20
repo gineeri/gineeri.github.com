@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coinara | DICE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dice.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.js"></script>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a class="logo" href="home.html">Coinara</a>
+
+            <div class="playing">
+                <div class="play-button">
+                    <div class="countdown">Juegos</div>
+                </div>
+                <div class="play-button">
+                    <div class="countdown">Jackpots</div>
+                </div>
+            </div>
+
+            <button class="promo-button">
+                <h4>Tu próximo Rakeback</h4>
+                <div class="countdown">20h 32m 40s</div>
+            </button>
+
+            <nav class="info-nav">
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Juegos</a></li>
+                    <li><a href="#">Club VIP</a></li>
+                    <li><a href="#">Soporte en Vivo</a></li>
+                    <li><a href="#">Mis Bonos</a></li>
+                </ul>
+            </nav>
+
+            <nav class="info-nav">
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Promociones</a></li>
+                    <li><a href="#">Patrocinios</a></li>
+                    <li><a href="#">Licencias y Seguridad</a></li>
+                    <li><a href="#">Reseñas</a></li>
+                    <li><a href="#">Noticias</a></li>
+                </ul>
+            </nav>
+
+            <div class="language-selector">
+                <label for="idioma">Idioma:</label>
+                <select id="idioma">
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="coinflip.html">Inicio</a></li>
+                            <li><a href="dice.html">Perfil</a></li>
+                            <li><a href="mines.html">Bonos</a></li>
+                            <li><a href="bl.html">Club VIP</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="saldo">
+                        <span class="label">Tu Saldo</span>
+                        <span class="monto">$1677.73</span>
+                    </div>
+                    <button class="depositar">Retiro</button>
+                    <div class="user-widget">
+                        <img src="imagenes/dragon.png" alt="Avatar Coinara" class="avatar" />
+                        <button class="notificaciones">
+                            🔔
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <main class="content">
+
+                <section class="coinflip-header">
+                    <div class="coinflip-bar">
+                        <a href="#" class="coinflip-back">← Ver todo</a>
+                        <div class="coinflip-title">
+                            <span class="coin-icon">🪙</span>
+                            <h2>DICE</h2>
+                        </div>
+                        <a href="#" class="coinflip-guide">🔊 Guía</a>
+                    </div>
+                </section>
+
+                <section class="coinara-juego">
+                    <div class="juego-grid">
+
+                        <div class="panel-apuesta">
+                            <h3>Saldo Total: <span class="monto">$1677.73</span></h3>
+                            <div class="indicador-saldo-neto" id="indicador-saldo-neto">
+                                <div class="bloque-saldo">
+                                    Balance: <span class="valor-neto" id="valor-neto">$0.00</span>
+                                </div>
+                                <div class="saldo-flotante-wrapper" id="saldo-flotante-wrapper"></div>
+                            </div>
+
+
+
+
+                            <div class="input-apuesta">
+                                <span>$</span>
+                                <input type="number" id="monto-apuesta" value="10" min="1" />
+                                <div class="ajustes-apuesta">
+                                    <button class="ajuste" id="ajuste-mitad">1/2</button>
+                                    <button class="ajuste" id="ajuste-doble">2x</button>
+                                    <button class="ajuste" id="ajuste-max">Max</button>
+                                </div>
+                            </div>
+
+                            <div class="bloque-ganancia">
+                                <label for="ganancia-esperada">Ganancia al Ganar</label>
+                                <div class="recuadro-ganancia">
+                                    <span id="ganancia-esperada"></span>
+                                    <span class="simbolo">$</span>
+                                </div>
+                            </div>
+
+
+                            <button class="btn-retirar" id="btn-retirar">Apostar</button>
+
+                            <div class="bloque-interactivo">
+                                <div id="historial-apuestas" class="bloque-historial">
+                                    <h4>Última apuesta</h4>
+                                    <div id="lista-apuestas" class="lista-apuestas">
+                                        <span class="placeholder">Aún no hay apuestas registradas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-juego">
+                            <div class="juego-header">
+                                <div class="multiplicadores-wrapper">
+                                    <div class="multiplicadores" id="historial-coeficientes">
+                                        <span class="placeholder">Los resultados de los juegos se mostrarán aquí</span>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="juego-slider">
+                                <div class="ganancia-posible">
+                                    <span id="ganancia-dinamica">$0.00</span>
+                                    <span class="etiqueta-ganancia">Ganancia Posible</span>
+                                </div>
+
+                                <div class="slider-contenedor">
+                                    <div id="indicador-resultado" class="indicador-resultado hidden">
+                                        <div class="burbuja-resultado">0</div>
+                                    </div>
+
+                                    <input type="range" id="slider-dado" min="1" max="99" value="50" />
+
+
+                                    <div id="slider-rango" class="slider-rango"></div>
+
+
+                                    <div class="slider-marcas">
+                                        <span style="left: 0%">0</span>
+                                        <span style="left: 25%">25</span>
+                                        <span style="left: 50%">50</span>
+                                        <span style="left: 75%">75</span>
+                                        <span style="left: 100%">100</span>
+                                    </div>
+                                </div>
+
+                                <div class="modo-botones">
+                                    <button data-modo="menor" class="btn-modo activo">Menor</button>
+                                    <button data-modo="mayor" class="btn-modo">Mayor</button>
+                                    <button data-modo="visual" class="btn-modo">Rango</button>
+                                </div>
+                                <input type="hidden" id="modo-juego" value="menor">
+
+
+                                <div class="datos-dado">
+                                    <div class="dato">
+                                        <label>Multiplicador</label>
+                                        <div><span id="multiplicador">2.00</span> <span class="unidad">x</span>
+                                        </div>
+                                    </div>
+                                    <div class="dato">
+                                        <label>Lanzar Menor</label>
+                                        <div><span id="lanzar-menor">50</span></div>
+                                    </div>
+                                    <div class="dato">
+                                        <label>Probabilidad de Ganar</label>
+                                        <div><span id="probabilidad">50</span> <span class="unidad">%</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="desplegable-completo">
+                        <div class="coinflip-barra">
+                            <div class="coinflip-toggle">
+                                <div class="coinflip-izquierda">
+                                    <h2>Coinglip Original de Coinara</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="coinflip-contenido">
+                            <div class="coinflip-grid">
+                                <div class="coinflip-imagen-wrapper">
+                                    <img src="imagenes/coinflip-coinara.png" alt="Coinflip Originals"
+                                        class="coinflip-imagen" />
+                                </div>
+                                <div class="coinflip-texto">
+                                    <h4 class="coinflip-titulo">🪙 Coinglip Original de Coinara</h4>
+                                    <p>
+                                        Coinara presenta una experiencia exclusiva con su juego original: Coinflip. Este
+                                        juego combina simplicidad y emoción en una mecánica directa pero estratégica. El
+                                        jugador elige entre dos opciones: “Cara” o “Cruz”. Una vez realizada la apuesta,
+                                        se lanza la moneda. Si el resultado coincide con la elección, el jugador gana y
+                                        puede decidir entre retirar sus ganancias o continuar apostando para
+                                        multiplicarlas.
+                                    </p>
+                                    <p>
+                                        Cada ronda adicional aumenta el potencial de recompensa, pero también el riesgo.
+                                        Coinflip está diseñado para ofrecer decisiones rápidas, tensión progresiva y una
+                                        estética envolvente que refuerza la experiencia de juego. Ideal para quienes
+                                        buscan adrenalina con control
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <section class="seccion-reseñas">
+                    <h2>Reseñas</h2>
+                    <div class="reseñas-grid">
+                        <div class="reseña-card">
+                            <p class="usuario">olive*** <span>(Jugador desde 2024)</span></p>
+                            <p class="texto">Huge shoutout to Coinara! Con mis ganancias me compré el auto de mis
+                                sueños.</p>
+                        </div>
+                        <div class="reseña-card">
+                            <p class="usuario">hap10*** <span>(Jugador desde 2023)</span></p>
+                            <p class="texto">Deposité $4,000 y gané $30,000. ¡Me compré un reloj de lujo!</p>
+                        </div>
+                        <div class="reseña-card">
+                            <p class="usuario">1shaw*** <span>(Jugador desde 2025)</span></p>
+                            <p class="texto">Gracias Coinara, ¡son los mejores! Estoy viviendo como nunca.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="footer">
+                    <div class="footer-grid">
+                        <div class="footer-col">
+                            <h4>Principal</h4>
+                            <ul>
+                                <li><a href="#">Juegos</a></li>
+                                <li><a href="#">Jackpots</a></li>
+                                <li><a href="#">Promociones</a></li>
+                                <li><a href="#">Club VIP</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Equipo</h4>
+                            <ul>
+                                <li><a href="#">Sobre Nosotros</a></li>
+                                <li><a href="#">Patrocinios</a></li>
+                                <li><a href="#">Redes</a></li>
+                                <li><a href="#">Soporte en Vivo</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Información</h4>
+                            <ul>
+                                <li><a href="#">Política de Privacidad</a></li>
+                                <li><a href="#">Términos de Servicio</a></li>
+                                <li><a href="#">Licencias y Seguridad</a></li>
+                                <li><a href="#">Política AML</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Perfil</h4>
+                            <ul>
+                                <li><a href="#">Depósito</a></li>
+                                <li><a href="#">Retiro</a></li>
+                                <li><a href="#">Bonos</a></li>
+                                <li><a href="#">Configuración</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col soporte">
+                            <h4>Soporte 24/7</h4>
+                            <p>¿Tienes preguntas? Contáctanos en cualquier momento.</p>
+                            <button class="btn-soporte">Escríbenos</button>
+                        </div>
+                    </div>
+                    <!--<div class="footer-logos">
+                        <img src="bitcoin.svg" alt="Bitcoin">
+                        <img src="ethereum.svg" alt="Ethereum">
+                        <img src="tether.svg" alt="Tether">
+                        <img src="ripple.svg" alt="Ripple">
+                        <img src="tron.svg" alt="TRON">
+                    </div>-->
+                </footer>
+                <div class="footer-legal">
+                    <div class="footer-top">
+                        <div class="logo-footer">Coinara</div>
+                        <div class="footer-lang">
+                            <span>Idioma:</span>
+                            <button class="lang-btn">ES</button>
+                            <button class="lang-btn">EN</button>
+                        </div>
+                    </div>
+
+                    <div class="footer-info">
+                        <p><strong>© 2025 Coinara | Todos los derechos reservados.</strong></p>
+                        <p>
+                            Coinara.pro es propiedad y está operado por Coinara Gaming B.V., número de registro: 157372,
+                            dirección registrada: Korporoweg 10, Willemstad, Curazao.
+                        </p>
+                        <p>
+                            La empresa agente de pagos es Medium Rare Limited con dirección 7-9 Riga Feraiou, LIZANTIA
+                            COURT, Oficina 310,
+                            Agioi Omologites, 1087 Nicosia, Chipre y número de registro: HE 379741.
+                        </p>
+                        <p>Coinara es un símbolo de transparencia en el juego y pagos instantáneos.</p>
+                        <p>
+                            <strong>Soporte: </strong><a href="mailto:support@coinara.com">support@coinara.com</a> |
+                            <strong>Atención: </strong><a href="mailto:soporte@coinara.com">soporte@coinara.com</a> |
+                            <strong>Quejas: </strong><a href="mailto:quejas@coinara.com">quejas@coinara.com</a>
+                        </p>
+                    </div>
+
+                    <div class="footer-logos">
+                        <!-- <img src="responsible.svg" alt="Juego Responsable"> -->
+                        <!-- <img src="hub88.svg" alt="Hub88"> -->
+                        <!-- <img src="betblocker.svg" alt="Betblocker"> -->
+                        <!-- <img src="18plus.svg" alt="18+"> -->
+                        <!-- <img src="gcb.svg" alt="GCB"> -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="alerta-apuesta hidden" id="alerta-apuesta">
+        <span class="icono-alerta">⚠️</span>
+        <span class="mensaje-alerta">La apuesta mínima es de <strong>$0.10</strong></span>
+        <button class="cerrar-alerta" onclick="cerrarAlerta()">✕</button>
+    </div>
+</body>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const barra = document.querySelector(".desplegable-completo");
+        const toggle = barra.querySelector(".coinflip-toggle");
+        const contenido = barra.querySelector(".coinflip-contenido");
+
+        toggle.addEventListener("click", () => {
+            contenido.classList.toggle("mostrar");
+        });
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const montoInput = document.getElementById("monto-apuesta");
+        const slider = document.getElementById("slider-dado");
+        const gananciaDinamicaEl = document.getElementById("ganancia-dinamica");
+        const gananciaEsperadaEl = document.getElementById("ganancia-esperada");
+        const multiplicadorEl = document.getElementById("multiplicador");
+        const lanzarMenorEl = document.getElementById("lanzar-menor");
+        const probabilidadEl = document.getElementById("probabilidad");
+        const btnApostar = document.getElementById("btn-retirar");
+        const historial = document.getElementById("historial-coeficientes");
+        const ultimaApuestaEl = document.getElementById("lista-apuestas");
+        const ajusteMitad = document.getElementById("ajuste-mitad");
+        const ajusteDoble = document.getElementById("ajuste-doble");
+        const ajusteMax = document.getElementById("ajuste-max");
+        let saldoNeto = 0;
+        let sliderVisual;
+        let bloqueoTemporal = false;
+
+        ajusteMitad.addEventListener("click", () => {
+            let valor = parseFloat(montoInput.value);
+            valor = Math.max(1, parseFloat((valor / 2).toFixed(2)));
+            montoInput.value = valor;
+            actualizarDatos();
+        });
+
+        ajusteDoble.addEventListener("click", () => {
+            let valor = parseFloat(montoInput.value);
+            valor = parseFloat((valor * 2).toFixed(2));
+            montoInput.value = valor;
+            actualizarDatos();
+        });
+
+        ajusteMax.addEventListener("click", () => {
+            montoInput.value = 10000;
+            actualizarDatos();
+        });
+
+        function actualizarDatos() {
+            const monto = parseFloat(montoInput.value);
+            const modo = document.getElementById("modo-juego").value;
+
+            const sliderClasico = document.getElementById("slider-dado");
+            const sliderVisualContenedor = document.getElementById("slider-rango");
+
+            // Mostrar/ocultar barras según el modo
+            if (modo === "visual") {
+                sliderClasico.style.display = "none";
+                sliderVisualContenedor.style.display = "block";
+
+                if (!sliderVisual) {
+                    sliderVisual = sliderVisualContenedor;
+                    const slider = document.getElementById("slider-rango");
+
+                    noUiSlider.create(slider, {
+                        start: [30, 70],
+                        connect: true,
+                        range: {
+                            min: 1,
+                            max: 100
+                        },
+                        step: 1,
+                        tooltips: [false, false],
+                        format: {
+                            to: value => Math.round(value),
+                            from: value => Number(value)
+                        },
+                        behaviour: "drag" // ← solo permite mover los thumbs arrastrándolos
+                    });
+
+                    slider.noUiSlider.on("update", (values) => {
+                        const desde = parseInt(values[0]);
+                        let hasta = parseInt(values[1]);
+
+
+                        const fondo = `
+                            linear-gradient(to right,
+                            #8b3a3a 100%)
+                            `;
+
+                        slider.querySelector(".noUi-base").style.backgroundImage = fondo;
+
+
+                        // Tu lógica de cálculo sigue igual
+                        const rango = hasta - desde + 1;
+                        const probabilidad = rango / 100;
+                        const multiplicador = parseFloat((100 / rango).toFixed(2));
+                        const monto = 100;
+                        const ganancia = parseFloat((monto * multiplicador).toFixed(2));
+
+                        console.log(`Desde: ${desde}, Hasta: ${hasta}`);
+                        console.log(`Probabilidad: ${Math.round(probabilidad * 100)}%`);
+                        console.log(`Multiplicador: x${multiplicador}`);
+                        console.log(`Ganancia: $${ganancia}`);
+                    });
+
+                }
+
+                if (sliderVisual && sliderVisual.noUiSlider) {
+                    sliderVisual.noUiSlider.set(sliderVisual.noUiSlider.get());
+                }
+
+                // Este bloque se ejecuta siempre, incluso si el slider ya existe
+                sliderVisual.noUiSlider.off("update"); // ← elimina listeners anteriores
+                sliderVisual.noUiSlider.on("update", () => {
+                    const [desde, hasta] = sliderVisual.noUiSlider.get().map(v => parseInt(v));
+                    const rango = hasta - desde;
+                    const probabilidad = rango / 100;
+                    const multiplicador = parseFloat((100 / rango).toFixed(2));
+                    const monto = parseFloat(montoInput.value);
+                    const ganancia = parseFloat((monto * multiplicador).toFixed(2));
+
+                    gananciaDinamicaEl.textContent = `$${ganancia}`;
+                    gananciaEsperadaEl.textContent = ganancia;
+                    multiplicadorEl.textContent = multiplicador.toFixed(2);
+                    lanzarMenorEl.textContent = `${desde}–${hasta}`;
+                    probabilidadEl.textContent = Math.round(probabilidad * 100);
+                });
+
+            } else {
+                sliderClasico.style.display = "block";
+                sliderVisualContenedor.style.display = "none";
+
+                const lanzarMenor = parseInt(sliderClasico.value);
+                let probabilidad, multiplicador, fondoSlider;
+
+                if (modo === "menor") {
+                    probabilidad = lanzarMenor / 100;
+                    multiplicador = parseFloat((100 / lanzarMenor).toFixed(2));
+                    fondoSlider = `linear-gradient(to right, #f5a745 ${lanzarMenor}%, #8b3a3a ${lanzarMenor}%)`;
+                } else if (modo === "mayor") {
+                    probabilidad = (100 - lanzarMenor) / 100;
+                    multiplicador = parseFloat((100 / (100 - lanzarMenor)).toFixed(2));
+                    fondoSlider = `linear-gradient(to right, #8b3a3a ${lanzarMenor}%, #f5a745 ${lanzarMenor}%)`;
+                }
+
+                const ganancia = parseFloat((monto * multiplicador).toFixed(2));
+                sliderClasico.style.backgroundImage = fondoSlider;
+
+                gananciaDinamicaEl.textContent = `$${ganancia}`;
+                gananciaEsperadaEl.textContent = ganancia;
+                multiplicadorEl.textContent = multiplicador.toFixed(2);
+                lanzarMenorEl.textContent = lanzarMenor;
+                probabilidadEl.textContent = Math.round(probabilidad * 100);
+            }
+
+            //IMPORTANTE NO BORRAR ESTA LINEA
+            document.getElementById("modo-juego").addEventListener("change", () => {
+                actualizarDatos();
+                slider.dispatchEvent(new Event("input"));
+            });
+        }
+
+        btnApostar.addEventListener("click", () => {
+            if (bloqueoTemporal) return; // ignora si está en espera
+
+            bloqueoTemporal = true; // activa el bloqueo
+
+            const monto = parseFloat(montoInput.value);
+            const resultado = parseFloat((Math.random() * 99 + 1).toFixed(2));
+            const modo = document.getElementById("modo-juego").value;
+
+            let gano = false;
+            let multiplicador;
+            let ganancia;
+            let resumenTexto = "";
+            let sliderActivo = slider;
+
+            if (modo === "menor") {
+                const lanzarMenor = parseInt(slider.value);
+                multiplicador = parseFloat((100 / lanzarMenor).toFixed(2));
+                gano = resultado <= lanzarMenor;
+                resumenTexto = `Apostaste $${monto.toFixed(2)} a < ${lanzarMenor}`;
+            } else if (modo === "mayor") {
+                const lanzarMenor = parseInt(slider.value);
+                multiplicador = parseFloat((100 / (100 - lanzarMenor)).toFixed(2));
+                gano = resultado > lanzarMenor;
+                resumenTexto = `Apostaste $${monto.toFixed(2)} a > ${lanzarMenor}`;
+            } else if (modo === "visual") {
+                const [desde, hasta] = sliderVisual.noUiSlider.get().map(v => parseInt(v));
+                const rango = hasta - desde + 1;
+                multiplicador = parseFloat((100 / rango).toFixed(2));
+                gano = resultado > desde && resultado <= hasta;
+                resumenTexto = `Apostaste $${monto.toFixed(2)} a ${desde}–${hasta}`;
+                sliderActivo = sliderVisual; // usa el slider visual para animación
+            }
+
+            ganancia = parseFloat((monto * multiplicador).toFixed(2));
+
+            // Crear coeficiente visual con clase dinámica 
+            const coefSpan = document.createElement("span");
+            coefSpan.classList.add(gano ? "cara-win" : "loss");
+            coefSpan.textContent = `x${multiplicador.toFixed(2)}`;
+
+            if (gano) {
+                sliderActivo.classList.add("victoria");
+                setTimeout(() => sliderActivo.classList.remove("victoria"), 600);
+                saldoNeto += ganancia - monto;
+                mostrarCambioSaldo(ganancia - monto); // ← aquí
+            } else {
+                sliderActivo.classList.add("derrota");
+                setTimeout(() => sliderActivo.classList.remove("derrota"), 600);
+                saldoNeto -= monto;
+                mostrarCambioSaldo(-monto); // ← aquí
+            }
+
+            actualizarIndicadorNeto();
+            mostrarIndicadorResultado(resultado, gano);
+
+            // Ocultar placeholder si existe 
+            const placeholder = historial.querySelector(".placeholder");
+            if (placeholder) { placeholder.style.display = "none"; }
+
+            historial.appendChild(coefSpan);
+            desplazarCarrusel();
+
+            // Mostrar resumen en “Última apuesta”
+            const resumen = document.createElement("div");
+            resumen.classList.add("entrada-apuesta");
+            const montoGanado = gano ? ganancia.toFixed(2) : "0.00";
+            resumen.innerHTML = `${resumenTexto}: <span class="monto-ganado">$${montoGanado}</span>`;
+            ultimaApuestaEl.innerHTML = "";
+            ultimaApuestaEl.prepend(resumen);
+
+            setTimeout(() => {
+                bloqueoTemporal = false; // permite apostar nuevamente
+            }, 250); // ← 1 segundo de espera
+        });
+
+        function ajustarCoeficientesAlAncho() {
+            const contenedor = document.getElementById("historial-coeficientes");
+            const panel = document.querySelector(".panel-juego");
+
+            let totalWidth = 0;
+            const coeficientes = contenedor.querySelectorAll("span:not(.placeholder)");
+
+            coeficientes.forEach(span => {
+                const style = window.getComputedStyle(span);
+                const margin = parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+                totalWidth += span.offsetWidth + margin;
+            });
+
+            const maxWidth = panel.offsetWidth - 32;
+
+            while (totalWidth > maxWidth && coeficientes.length > 0) {
+                contenedor.removeChild(coeficientes[coeficientes.length - 1]);
+                totalWidth = 0;
+                const nuevos = contenedor.querySelectorAll("span:not(.placeholder)");
+                nuevos.forEach(span => {
+                    const style = window.getComputedStyle(span);
+                    const margin = parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+                    totalWidth += span.offsetWidth + margin;
+                });
+            }
+        }
+
+        function desplazarCarrusel() {
+            const wrapper = document.querySelector(".multiplicadores-wrapper");
+            const contenedor = document.getElementById("historial-coeficientes");
+
+            const wrapperWidth = wrapper.offsetWidth;
+            const contenidoWidth = contenedor.scrollWidth;
+
+            if (contenidoWidth > wrapperWidth) {
+                const exceso = contenidoWidth - wrapperWidth;
+                contenedor.style.transform = `translateX(-${exceso}px)`;
+            } else {
+                contenedor.style.transform = `translateX(0)`;
+            }
+        }
+
+        function actualizarIndicadorNeto() {
+            const netoEl = document.querySelector(".valor-neto");
+
+            const esPositivo = saldoNeto > 0;
+            const esNegativo = saldoNeto < 0;
+
+            let texto = "";
+
+            if (esPositivo) {
+                texto = `+$${saldoNeto.toFixed(2)}`;
+                netoEl.classList.add("positivo");
+                netoEl.classList.remove("negativo");
+            } else if (esNegativo) {
+                texto = `-$${Math.abs(saldoNeto).toFixed(2)}`;
+                netoEl.classList.add("negativo");
+                netoEl.classList.remove("positivo");
+            } else {
+                texto = `$0.00`;
+                netoEl.classList.remove("positivo", "negativo");
+            }
+
+            netoEl.textContent = texto;
+
+        }
+
+        function mostrarIndicadorResultado(valor, gano) {
+            const modo = document.getElementById("modo-juego").value;
+            const sliderActivo = modo === "visual" ? document.getElementById("slider-rango") : document.getElementById("slider-dado");
+            const indicador = document.getElementById("indicador-resultado");
+            const burbuja = indicador.querySelector(".burbuja-resultado");
+
+            const porcentaje = valor / 100;
+            const posicionX = sliderActivo.offsetLeft + sliderActivo.offsetWidth * porcentaje;
+
+            // Mostrar y preparar animación
+            indicador.classList.remove("hidden");
+            indicador.classList.add("visible");
+            indicador.classList.add("animando");
+
+            // Posiciona la burbuja dentro del contenedor
+            burbuja.style.left = "50%";
+            burbuja.style.transform = "translateX(-50%)";
+
+            // Esperá un frame para que el DOM lo renderice
+            requestAnimationFrame(() => {
+                const anchoIndicador = indicador.offsetWidth;
+                indicador.style.left = `${posicionX - anchoIndicador / 2}px`;
+            });
+
+            // Quitar la clase animando después de la transición
+            setTimeout(() => {
+                indicador.classList.remove("animando");
+            }, 400); // mismo tiempo que la transición
+
+            // Estilo ganador/perdedor
+            burbuja.classList.remove("ganador", "perdedor");
+            burbuja.classList.add(gano ? "ganador" : "perdedor");
+
+            // Actualiza contenido
+            burbuja.textContent = valor.toFixed(2);
+        }
+
+        document.querySelectorAll(".btn-modo").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const nuevoModo = btn.dataset.modo;
+
+                // Actualiza el valor oculto
+                document.getElementById("modo-juego").value = nuevoModo;
+
+                // Actualiza visualmente el botón activo
+                document.querySelectorAll(".btn-modo").forEach(b => b.classList.remove("activo"));
+                btn.classList.add("activo");
+
+                // Ejecuta la lógica como lo hacía el select
+                actualizarDatos();
+                slider.dispatchEvent(new Event("input"));
+            });
+        });
+
+        slider.addEventListener("mousedown", (e) => {
+            const sliderRect = slider.getBoundingClientRect();
+            const thumbWidth = 18; // mismo que en tu CSS
+            const porcentaje = (slider.value - slider.min) / (slider.max - slider.min);
+            const thumbX = sliderRect.left + sliderRect.width * porcentaje;
+            const clickX = e.clientX;
+
+            // Si el clic está fuera del área del thumb, bloqueamos
+            if (Math.abs(clickX - thumbX) > thumbWidth / 2) {
+                e.preventDefault();
+            }
+        });
+
+        function mostrarCambioSaldo(cantidad) {
+            const wrapper = document.getElementById("saldo-flotante-wrapper");
+
+            const flotante = document.createElement("span");
+            flotante.className = "saldo-flotante";
+            flotante.textContent = cantidad > 0 ? `+${cantidad.toFixed(2)}` : `${cantidad.toFixed(2)}`;
+            flotante.style.color = cantidad > 0 ? "#f5a745" : "#ff4c4c";
+
+            wrapper.appendChild(flotante);
+
+            // Eliminar el flotante después de la animación
+            setTimeout(() => {
+                wrapper.removeChild(flotante);
+            }, 800);
+        }
+
+
+        slider.addEventListener("input", actualizarDatos);
+        montoInput.addEventListener("input", actualizarDatos);
+        actualizarDatos();
+    });
+
+</script>
+
+</html>

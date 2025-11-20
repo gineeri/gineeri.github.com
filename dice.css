@@ -1,0 +1,950 @@
+/*COINFLIP*/
+.coinflip-header {
+    background-color: var(--color-bg-dark);
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.coinflip-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.coinflip-back,
+.coinflip-guide {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.coinflip-back:hover,
+.coinflip-guide:hover {
+    color: var(--color-accent);
+}
+
+.coinflip-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.coin-icon {
+    font-size: 1.2rem;
+}
+
+.coinflip-title h2 {
+    font-size: 1.3rem;
+    color: var(--color-accent);
+    margin: 0;
+}
+
+.coinara-juego {
+    background-color: var(--color-bg-dark);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.juego-grid {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr;
+    gap: 1.3rem;
+}
+
+.panel-apuesta {
+    background-color: var(--color-bg-light);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.panel-apuesta h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0;
+  margin-top: 0;
+  color: var(--color-text-light);
+}
+
+.valor-neto {
+    color: var(--color-accent);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.valor-neto.negativo {
+    color: #ff4c4c;
+}
+
+.valor-neto.positivo {
+    color: var(--color-accent);
+}
+
+.input-apuesta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.input-apuesta span {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.input-apuesta input {
+    width: 80px;
+    padding: 0.5rem;
+    background-color: var(--color-bg-medium);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.ajustes-apuesta {
+    display: flex;
+    gap: 0.5rem;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.ajuste {
+    background-color: var(--color-bg-medium);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.ajuste:hover {
+    background-color: var(--color-accent);
+    color: black;
+}
+
+.ajuste.deshabilitado,
+#monto-apuesta.deshabilitado {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: default;
+}
+
+.bloque-interactivo {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: auto;
+}
+
+.bloque-interactivo h3 {
+    font-size: 1.3rem;
+    color: var(--color-text-light);
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+.btn-retirar {
+    background-color: var(--color-accent);
+    color: black;
+    border: none;
+    border-radius: 6px;
+    padding: 0.6rem;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.btn-retirar:hover {
+    transform: scale(1.03);
+}
+
+.btn-retirar.deshabilitado {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: default;
+}
+
+.btn-retirar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.bloque-historial {
+    padding: 1rem;
+    background-color: var(--color-bg-medium);
+    border-radius: 8px;
+    color: var(--color-text-light);
+}
+
+.bloque-historial {
+    background-color: var(--color-bg-medium);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--color-text-light);
+    margin-top: 1rem;
+}
+
+.bloque-historial h4 {
+    font-size: 1rem;
+    margin-top: 0.2rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    color: var(--color-accent);
+}
+
+.lista-apuestas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.lista-apuestas .entrada-apuesta {
+    font-size: 0.9rem;
+    background-color: #353535;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-weight: bold;
+    display: inline-block;
+    color: #cdd9e5;
+}
+
+.lista-apuestas .placeholder {
+    font-size: 0.9rem;
+    background-color: #353535;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-weight: bold;
+    display: inline-block;
+    color: #cdd9e5;
+}
+
+.monto-ganado {
+    color: #f5a745;
+    font-weight: bold;
+}
+
+.panel-juego {
+    background-color: var(--color-bg-light);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.juego-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-bg-medium);
+}
+
+.multiplicadores-wrapper {
+    width: 100%;
+    max-width: 912px;
+    margin: 0 0;
+    overflow: hidden;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.multiplicadores {
+    display: flex;
+    flex-direction: row;
+    gap: 0.6rem;
+    transition: transform 0.3s ease;
+    will-change: transform;
+    flex-wrap: nowrap;
+    width: 912px;
+}
+
+.multiplicadores span {
+    flex: 0 0 auto;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    white-space: nowrap;
+}
+
+
+.multiplicadores .victoria {
+    background-color: var(--color-bg-medium);
+    color: var(--color-text-light);
+}
+
+.multiplicadores .derrota {
+    background-color: var(--color-bg-medium);
+    color: var(--color-text-light);
+}
+
+.multiplicadores .cara-win {
+    background-color: #f0ac5c;
+    color: #0b1220;
+}
+
+.multiplicadores .cruz-win {
+    background-color: #CC862D;
+    color: #0b1220;
+
+}
+
+.multiplicadores .loss {
+    background-color: var(--color-bg-medium);
+    color: #cdd9e5;
+
+}
+
+.multiplicadores .placeholder {
+    color: #888;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+.juego-slider {
+  padding-top: 4.8rem;
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.ganancia-posible {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--color-accent);
+    margin-bottom: 4rem;
+}
+
+#ganancia-dinamica {
+    font-size: 2.8rem;
+    font-weight: 400;
+    /* más delgado que bold (700), pero aún firme */
+    color: #f5a745;
+    text-align: center;
+    display: block;
+    animation: resplandor-numero 2s infinite ease-in-out;
+    text-shadow: 0 0 4px rgba(245, 167, 69, 0.6);
+}
+
+#ganancia-esperada {
+    color: #f5a745;
+    text-align: center;
+    display: block;
+    animation: resplandor-numero 2s infinite ease-in-out;
+    text-shadow: 0 0 4px rgba(245, 167, 69, 0.6);
+}
+
+@keyframes resplandor-numero {
+
+    0%,
+    100% {
+        text-shadow: 0 0 2px rgba(245, 167, 69, 0.6);
+    }
+
+    50% {
+        text-shadow: 0 0 4px rgba(245, 167, 69, 1);
+    }
+}
+
+.etiqueta-ganancia {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+.slider-contenedor {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 4rem auto;
+}
+
+#indicador-resultado {
+    position: absolute;
+    top: -40px;
+    transform: translateX(-50%) scale(1);
+    transition: left 0.4s ease, transform 0.4s ease, opacity 0.3s ease;
+    z-index: 5;
+}
+
+
+.indicador-resultado.hidden {
+    opacity: 0;
+}
+
+.indicador-resultado.visible {
+    opacity: 1;
+}
+
+.indicador-resultado.animando {
+    transform: translateX(-50%) scale(0.85);
+}
+
+.burbuja-resultado {
+    position: absolute;
+    bottom: -28px;
+    font-weight: bold;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    font-family: 'Segoe UI', sans-serif;
+    transition: all 0.3s ease;
+}
+
+/* Flecha inferior */
+.burbuja-resultado::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    clip-path: polygon(50% 100%, 15% 50%, 50% 0, 85% 50%);
+    background: currentColor;
+    border-radius: 2px;
+    opacity: 1;
+}
+
+/* Estilo ganador */
+.burbuja-resultado.ganador {
+    color: #f5a745;
+}
+
+/* Estilo perdedor */
+.burbuja-resultado.perdedor {
+    color: #ff4c4c;
+}
+
+
+#slider-dado {
+    width: 100%;
+    height: 10px;
+    border-radius: 5px;
+    background-blend-mode: overlay;
+    box-shadow: 0 0 6px rgba(245, 167, 69, 0.2);
+}
+
+#slider-dado::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #f5a745;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    border: none;
+}
+
+#slider-dado:hover::-webkit-slider-thumb {
+    transform: scale(1.2);
+}
+
+.slider-marcas {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    display: block;
+    height: 1.5rem;
+}
+
+.slider-marcas span {
+    position: absolute;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+
+
+
+
+input[type="range"] {
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(to right, #f5a745 0%, #f5a745 100%);
+    transition: background 0.3s ease;
+    border-radius: 50%;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: #f5a745;
+    border: 2px solid #222;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover sin brillo */
+input[type="range"]:hover::-webkit-slider-thumb {
+    background: #ffb866;
+    transform: scale(1.2);
+}
+
+/* Firefox */
+input[type="range"]::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: #f5a745;
+    border: 2px solid #222;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+input[type="range"]:hover::-moz-range-thumb {
+    background: #ffb866;
+    transform: scale(1.2);
+}
+
+
+
+
+
+
+
+
+
+
+.datos-dado {
+    display: flex;
+    justify-content: space-between;
+    background-color: #1a1a1a;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid #333;
+    gap: 1rem;
+}
+
+.dato {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    color: #ccc;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.dato:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 25%;
+    right: 0;
+    height: 50%;
+    width: 1px;
+    background-color: #444;
+    opacity: 0.6;
+}
+
+.dato label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+    color: #888;
+}
+
+.dato .unidad {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+
+.coinflip-barra {
+    border-radius: 10px;
+    color: var(--color-text-light);
+    font-family: 'Segoe UI', sans-serif;
+    margin: auto;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.coinflip-barra:hover {
+    opacity: 0.8;
+}
+
+.coinflip-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.coinflip-izquierda {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+.coinflip-izquierda h2 {
+    color: var(--color-text-light);
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.coinflip-contenido {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+
+.coinflip-contenido.mostrar {
+    max-height: 1000px;
+    /* ajusta según el contenido real */
+    opacity: 1;
+}
+
+.coinflip-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    /* imagen a la izquierda, texto a la derecha */
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.5rem 1.5rem 1rem 1.5rem;
+    background-color: var(--color-bg-dark);
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+    color: var(--color-text-light);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.coinflip-imagen-wrapper {
+    display: flex;
+    justify-content: start;
+}
+
+.coinflip-imagen {
+    width: 120px;
+    margin-top: 0.5rem;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.coinflip-texto {
+    text-align: left;
+}
+
+.coinflip-texto p {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+}
+
+.coinflip-texto {
+    font-size: 1rem;
+    color: var(--color-text-light);
+}
+
+.indicador-saldo-neto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--color-text-light);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.bloque-saldo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.saldo-flotante-wrapper {
+    position: relative;
+    width: 60px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.saldo-flotante {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    font-weight: bold;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: flotanteFade 0.8s ease forwards;
+}
+
+@keyframes flotanteFade {
+    0% {
+        opacity: 1;
+        transform: translateY(-30%);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-120%);
+    }
+}
+
+.alerta-apuesta {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    background-color: #2c2c2c;
+    border-left: 4px solid #f5a745;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    font-size: 0.95rem;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 300px;
+    max-width: 90vw;
+}
+
+.alerta-apuesta .icono-alerta {
+    margin-right: 0.75rem;
+    font-size: 1.2rem;
+    color: #f5a745;
+}
+
+.alerta-apuesta .mensaje-alerta strong {
+    color: #f5a745;
+}
+
+.cerrar-alerta {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.alerta-apuesta.hidden {
+    display: none;
+}
+
+.alerta-apuesta.visible {
+    display: flex;
+}
+
+.bloque-ganancia {
+    margin-bottom: 1rem;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.bloque-ganancia label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #ccc;
+}
+
+.recuadro-ganancia {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1f1f1f;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 1.1rem;
+}
+
+.recuadro-ganancia .simbolo {
+    color: #888;
+    font-size: 1rem;
+}
+
+.alerta-retiro {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(34, 34, 34, 0.9);
+    border: 2px solid var(--color-accent);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 10;
+    pointer-events: none;
+    box-shadow: 0 0 12px rgba(245, 167, 69, 0.4);
+    backdrop-filter: blur(6px);
+}
+
+.alerta-retiro.visible {
+    opacity: 1;
+}
+
+.alerta-retiro .coeficiente {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-accent);
+}
+
+.divisor-retiro {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 0.4rem 0;
+}
+
+.alerta-retiro .monto {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--color-accent);
+    margin-top: 0.3rem;
+}
+
+.victoria {
+    box-shadow: 0 0 12px #f5a745;
+}
+
+.derrota {
+    box-shadow: 0 0 12px #ff4c4c;
+}
+
+.selector-juegos {
+    text-align: center;
+    margin: 2rem auto;
+    position: relative;
+}
+
+.dial-juegos {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    background: radial-gradient(circle at center, #1a1a1a, #0d0d0d);
+    border-radius: 50%;
+    padding: 2rem;
+    box-shadow: 0 0 20px rgba(245, 167, 69, 0.2);
+}
+
+.opcion {
+    font-size: 1.2rem;
+    color: #888;
+    padding: 1rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.opcion.activo {
+    background-color: #f5a745;
+    color: #0b1220;
+    box-shadow: 0 0 12px rgba(245, 167, 69, 0.4);
+}
+
+.etiqueta-juego {
+    margin-top: 1rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #f5a745;
+}
+
+#slider-rango {
+    width: 100%;
+    height: 10px;
+    border-radius: 50px;
+    border: none;
+    box-shadow: none;
+    margin: 2rem auto;
+    margin-top: 4rem;
+    background-color: #8b3a3a;
+    padding: 0 10px 0 0;
+}
+
+#slider-rango .noUi-base {
+    background: linear-gradient(to right, #f5a745 0%, #444 100%);
+    transition: background 0.3s ease;
+    border-radius: 50px;
+    position: relative;
+}
+
+#slider-rango .noUi-target {
+    overflow: visible;
+    position: relative;
+}
+
+#slider-rango .noUi-handle {
+    width: 18px;
+    height: 18px;
+    background: #f5a745;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    top: -4px;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+}
+
+#slider-rango .noUi-connect {
+    background-color: #f5a745 !important;
+    transition: none !important;
+    cursor: pointer;
+}
+
+#slider-rango .noUi-handle:hover {
+    transform: scale(1.2);
+}
+
+.noUi-handle::before,
+.noUi-handle::after {
+    content: none !important;
+    display: none !important;
+}
+
+
+
+.modo-botones {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0;
+    margin-bottom: 2rem;
+}
+
+.btn-modo {
+    padding: 0.5rem 1rem;
+    border: none;
+    background-color: var(--color-bg-medium);
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-modo.activo {
+    background-color: var(--color-accent);
+    color: var(--color-bg-dark);
+}

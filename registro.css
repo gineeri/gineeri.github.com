@@ -1,0 +1,114 @@
+:root {
+  --color-bg-medium: #181818;
+  --color-bg-light: #1F1F1F;
+  --color-text-light: #AAA8AD;
+  --color-accent-green: #37C8A6;
+}
+
+body {
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+}
+
+.registro-page {
+    background: var(--color-bg-medium);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.registro-wrapper {
+    width: 100%;
+    max-width: 460px;
+}
+
+.registro-box {
+    background-color: var(--color-bg-light);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    text-align: center;
+}
+
+.registro-box h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-accent-green);
+}
+
+.registro-box h1 span {
+    color: var(--color-accent-green);
+}
+
+.registro-box p {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.registro-form input[type="email"],
+.registro-form input[type="password"],
+.registro-form input[type="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #2a2a2a;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.registro-form input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.registro-check {
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 1.5rem;
+    gap: 0.5rem;
+    text-align: left;
+}
+
+.registro-form button {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--color-accent-green);
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.registro-form button:hover {
+  filter: brightness(0.9);
+}
+
+.registro-links {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+}
+
+.registro-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+}
+
+.registro-links a:hover {
+    color: var(--color-accent-green);
+}
+
+

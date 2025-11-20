@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coinara | Mines</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mines.css">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a class="logo" href="home.html">Coinara</a>
+
+            <div class="playing">
+                <div class="play-button">
+                    <div class="countdown">Juegos</div>
+                </div>
+                <div class="play-button">
+                    <div class="countdown">Jackpots</div>
+                </div>
+            </div>
+
+            <button class="promo-button">
+                <h4>Tu próximo Rakeback</h4>
+                <div class="countdown">20h 32m 40s</div>
+            </button>
+
+            <nav class="info-nav">
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Juegos</a></li>
+                    <li><a href="#">Club VIP</a></li>
+                    <li><a href="#">Soporte en Vivo</a></li>
+                    <li><a href="#">Mis Bonos</a></li>
+                </ul>
+            </nav>
+
+            <nav class="info-nav">
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Promociones</a></li>
+                    <li><a href="#">Patrocinios</a></li>
+                    <li><a href="#">Licencias y Seguridad</a></li>
+                    <li><a href="#">Reseñas</a></li>
+                    <li><a href="#">Noticias</a></li>
+                </ul>
+            </nav>
+
+            <div class="language-selector">
+                <label for="idioma">Idioma:</label>
+                <select id="idioma">
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="coinflip.html">Inicio</a></li>
+                            <li><a href="dice.html">Perfil</a></li>
+                            <li><a href="mines.html">Bonos</a></li>
+                            <li><a href="bl.html">Club VIP</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="saldo">
+                        <span class="label">Tu Saldo</span>
+                        <span class="monto">$1677.73</span>
+                    </div>
+                    <button class="depositar">Retiro</button>
+                    <div class="user-widget">
+                        <img src="imagenes/dragon.png" alt="Avatar Coinara" class="avatar" />
+                        <button class="notificaciones">
+                            🔔
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <main class="content">
+
+                <section class="coinflip-header">
+                    <div class="coinflip-bar">
+                        <a href="#" class="coinflip-back">← Ver todo</a>
+                        <div class="coinflip-title">
+                            <span class="coin-icon">🪙</span>
+                            <h2>COINFLIP</h2>
+                        </div>
+                        <a href="#" class="coinflip-guide">🔊 Guía</a>
+                    </div>
+                </section>
+
+                <section class="coinara-juego">
+                    <div class="juego-grid">
+
+                        <div class="panel-apuesta">
+
+                            <!-- Tabs Manual / Automático -->
+                            <div class="tabs-apuesta">
+                                <button class="tab-apuesta activo" id="tab-manual">Manual</button>
+                                <button class="tab-apuesta" id="tab-automatico">Automático</button>
+                            </div>
+
+                            <div class="contenido-apuesta" id="panel-manual">
+
+                                <h3>Saldo Total: <span class="monto">$1677.73</span></h3>
+
+                                <div class="indicador-saldo-neto" id="indicador-saldo-neto">
+                                    <div class="bloque-saldo">
+                                        Balance: <span class="valor-neto" id="valor-neto">$0.00</span>
+                                    </div>
+                                    <div class="saldo-flotante-wrapper" id="saldo-flotante-wrapper"></div>
+                                </div>
+
+                                <div class="input-apuesta">
+                                    <span>$</span>
+                                    <input type="number" id="monto-apuesta" value="10.00" min="0.20" step="0.01" />
+                                    <div class="ajustes-apuesta">
+                                        <button class="ajuste" id="ajuste-mitad">1/2</button>
+                                        <button class="ajuste" id="ajuste-doble">2x</button>
+                                        <button class="ajuste" id="ajuste-max">Max</button>
+                                    </div>
+                                </div>
+
+
+                                <div class="dropdown-minas-wrapper">
+                                    <h3 class="sub-title-apuesta">Minas</h3>
+                                    <button class="dropdown-trigger" id="trigger-minas">1</button>
+                                    <ul class="dropdown-list" id="lista-minas">
+                                        <!-- Opciones de 1 a 24 -->
+                                        <li data-value="1">1</li>
+                                        <li data-value="2">2</li>
+                                        <li data-value="3">3</li>
+                                        <li data-value="4">4</li>
+                                        <li data-value="5">5</li>
+                                        <li data-value="6">6</li>
+                                        <li data-value="7">7</li>
+                                        <li data-value="8">8</li>
+                                        <li data-value="9">9</li>
+                                        <li data-value="10">10</li>
+                                        <li data-value="11">11</li>
+                                        <li data-value="12">12</li>
+                                        <li data-value="13">13</li>
+                                        <li data-value="14">14</li>
+                                        <li data-value="15">15</li>
+                                        <li data-value="16">16</li>
+                                        <li data-value="17">17</li>
+                                        <li data-value="18">18</li>
+                                        <li data-value="19">19</li>
+                                        <li data-value="20">20</li>
+                                        <li data-value="21">21</li>
+                                        <li data-value="22">22</li>
+                                        <li data-value="23">23</li>
+                                        <li data-value="24">24</li>
+                                    </ul>
+                                </div>
+
+                                <div class="input-rondas-auto">
+                                    <label for="cantidad-rondas">Rondas</label>
+                                    <input type="number" id="cantidad-rondas" min="1" value="10" step="1" />
+                                </div>
+
+                                <button class="btn-retirar" id="btn-retirar">Apostar</button>
+
+                                <button class="btn-auto" id="btnAutoConfirmar">Apuesta automática</button>
+
+                            </div>
+
+                            <div class="bloque-interactivo">
+
+                                <div id="historial-apuestas" class="bloque-historial">
+                                    <h4>Última apuesta</h4>
+                                    <div id="lista-apuestas" class="lista-apuestas">
+                                        <span class="placeholder">Aún no hay apuestas registradas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-juego">
+                            <div class="juego-header">
+                                <div class="multiplicadores-wrapper">
+                                    <div class="multiplicadores" id="historial-coeficientes">
+                                        <span class="placeholder">Los resultados de los juegos se mostrarán aquí</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="juego-contenido">
+                                <div class="grid-mines" id="grid-mines">
+                                    <div class="casilla" data-index="0"></div>
+                                    <div class="casilla" data-index="1"></div>
+                                    <div class="casilla" data-index="2"></div>
+                                    <div class="casilla" data-index="3"></div>
+                                    <div class="casilla" data-index="4"></div>
+
+                                    <div class="casilla" data-index="5"></div>
+                                    <div class="casilla" data-index="6"></div>
+                                    <div class="casilla" data-index="7"></div>
+                                    <div class="casilla" data-index="8"></div>
+                                    <div class="casilla" data-index="9"></div>
+
+                                    <div class="casilla" data-index="10"></div>
+                                    <div class="casilla" data-index="11"></div>
+                                    <div class="casilla" data-index="12"></div>
+                                    <div class="casilla" data-index="13"></div>
+                                    <div class="casilla" data-index="14"></div>
+
+                                    <div class="casilla" data-index="15"></div>
+                                    <div class="casilla" data-index="16"></div>
+                                    <div class="casilla" data-index="17"></div>
+                                    <div class="casilla" data-index="18"></div>
+                                    <div class="casilla" data-index="19"></div>
+
+                                    <div class="casilla" data-index="20"></div>
+                                    <div class="casilla" data-index="21"></div>
+                                    <div class="casilla" data-index="22"></div>
+                                    <div class="casilla" data-index="23"></div>
+                                    <div class="casilla" data-index="24"></div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="desplegable-completo">
+                        <div class="coinflip-barra">
+                            <div class="coinflip-toggle">
+                                <div class="coinflip-izquierda">
+                                    <h2>Coinglip Original de Coinara</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="coinflip-contenido">
+                            <div class="coinflip-grid">
+                                <div class="coinflip-imagen-wrapper">
+                                    <img src="imagenes/coinflip-coinara.png" alt="Coinflip Originals"
+                                        class="coinflip-imagen" />
+                                </div>
+                                <div class="coinflip-texto">
+                                    <h4 class="coinflip-titulo">🪙 Coinglip Original de Coinara</h4>
+                                    <p>
+                                        Coinara presenta una experiencia exclusiva con su juego original: Coinflip. Este
+                                        juego combina simplicidad y emoción en una mecánica directa pero estratégica. El
+                                        jugador elige entre dos opciones: “Cara” o “Cruz”. Una vez realizada la apuesta,
+                                        se lanza la moneda. Si el resultado coincide con la elección, el jugador gana y
+                                        puede decidir entre retirar sus ganancias o continuar apostando para
+                                        multiplicarlas.
+                                    </p>
+                                    <p>
+                                        Cada ronda adicional aumenta el potencial de recompensa, pero también el riesgo.
+                                        Coinflip está diseñado para ofrecer decisiones rápidas, tensión progresiva y una
+                                        estética envolvente que refuerza la experiencia de juego. Ideal para quienes
+                                        buscan adrenalina con control
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="seccion-reseñas">
+                    <h2>Reseñas</h2>
+                    <div class="reseñas-grid">
+                        <div class="reseña-card">
+                            <p class="usuario">olive*** <span>(Jugador desde 2024)</span></p>
+                            <p class="texto">Huge shoutout to Coinara! Con mis ganancias me compré el auto de mis
+                                sueños.</p>
+                        </div>
+                        <div class="reseña-card">
+                            <p class="usuario">hap10*** <span>(Jugador desde 2023)</span></p>
+                            <p class="texto">Deposité $4,000 y gané $30,000. ¡Me compré un reloj de lujo!</p>
+                        </div>
+                        <div class="reseña-card">
+                            <p class="usuario">1shaw*** <span>(Jugador desde 2025)</span></p>
+                            <p class="texto">Gracias Coinara, ¡son los mejores! Estoy viviendo como nunca.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="footer">
+                    <div class="footer-grid">
+                        <div class="footer-col">
+                            <h4>Principal</h4>
+                            <ul>
+                                <li><a href="#">Juegos</a></li>
+                                <li><a href="#">Jackpots</a></li>
+                                <li><a href="#">Promociones</a></li>
+                                <li><a href="#">Club VIP</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Equipo</h4>
+                            <ul>
+                                <li><a href="#">Sobre Nosotros</a></li>
+                                <li><a href="#">Patrocinios</a></li>
+                                <li><a href="#">Redes</a></li>
+                                <li><a href="#">Soporte en Vivo</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Información</h4>
+                            <ul>
+                                <li><a href="#">Política de Privacidad</a></li>
+                                <li><a href="#">Términos de Servicio</a></li>
+                                <li><a href="#">Licencias y Seguridad</a></li>
+                                <li><a href="#">Política AML</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Perfil</h4>
+                            <ul>
+                                <li><a href="#">Depósito</a></li>
+                                <li><a href="#">Retiro</a></li>
+                                <li><a href="#">Bonos</a></li>
+                                <li><a href="#">Configuración</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col soporte">
+                            <h4>Soporte 24/7</h4>
+                            <p>¿Tienes preguntas? Contáctanos en cualquier momento.</p>
+                            <button class="btn-soporte">Escríbenos</button>
+                        </div>
+                    </div>
+                    <!--<div class="footer-logos">
+                        <img src="bitcoin.svg" alt="Bitcoin">
+                        <img src="ethereum.svg" alt="Ethereum">
+                        <img src="tether.svg" alt="Tether">
+                        <img src="ripple.svg" alt="Ripple">
+                        <img src="tron.svg" alt="TRON">
+                    </div>-->
+                </footer>
+
+                <div class="footer-legal">
+                    <div class="footer-top">
+                        <div class="logo-footer">Coinara</div>
+                        <div class="footer-lang">
+                            <span>Idioma:</span>
+                            <button class="lang-btn">ES</button>
+                            <button class="lang-btn">EN</button>
+                        </div>
+                    </div>
+
+                    <div class="footer-info">
+                        <p><strong>© 2025 Coinara | Todos los derechos reservados.</strong></p>
+                        <p>
+                            Coinara.pro es propiedad y está operado por Coinara Gaming B.V., número de registro: 157372,
+                            dirección registrada: Korporoweg 10, Willemstad, Curazao.
+                        </p>
+                        <p>
+                            La empresa agente de pagos es Medium Rare Limited con dirección 7-9 Riga Feraiou, LIZANTIA
+                            COURT, Oficina 310,
+                            Agioi Omologites, 1087 Nicosia, Chipre y número de registro: HE 379741.
+                        </p>
+                        <p>Coinara es un símbolo de transparencia en el juego y pagos instantáneos.</p>
+                        <p>
+                            <strong>Soporte: </strong><a href="mailto:support@coinara.com">support@coinara.com</a> |
+                            <strong>Atención: </strong><a href="mailto:soporte@coinara.com">soporte@coinara.com</a> |
+                            <strong>Quejas: </strong><a href="mailto:quejas@coinara.com">quejas@coinara.com</a>
+                        </p>
+                    </div>
+
+                    <div class="footer-logos">
+                        <!-- <img src="responsible.svg" alt="Juego Responsable"> -->
+                        <!-- <img src="hub88.svg" alt="Hub88"> -->
+                        <!-- <img src="betblocker.svg" alt="Betblocker"> -->
+                        <!-- <img src="18plus.svg" alt="18+"> -->
+                        <!-- <img src="gcb.svg" alt="GCB"> -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="alerta-apuesta hidden" id="alerta-apuesta">
+        <span class="icono-alerta">⚠️</span>
+        <span class="mensaje-alerta">Por favor ingresa un número de rondas mayor a <strong>0</strong>.</span>
+        <button class="cerrar-alerta" onclick="cerrarAlerta()">✕</button>
+    </div>
+</body>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const barra = document.querySelector(".");
+        const toggle = barra.querySelector(".coinfdesplegable-completolip-toggle");
+        const contenido = barra.querySelector(".coinflip-contenido");
+
+        toggle.addEventListener("click", () => {
+            contenido.classList.toggle("mostrar");
+        });
+    });
+</script>
+
+<script>
+    const montoInput = document.getElementById("monto-apuesta");
+    const casillas = document.querySelectorAll(".casilla");
+    const N = 25;
+    const botonApostar = document.getElementById("btn-retirar");
+    const ajusteMitad = document.getElementById("ajuste-mitad");
+    const ajusteDoble = document.getElementById("ajuste-doble");
+    const ajusteMax = document.getElementById("ajuste-max");
+    const triggerMinas = document.getElementById("trigger-minas");
+    const listaMinas = document.getElementById("lista-minas");
+    const btnAutoConfirmar = document.getElementById("btnAutoConfirmar");
+    const cantidadRondas = parseInt(document.getElementById("cantidad-rondas").value, 10);
+    const tabManual = document.getElementById("tab-manual");
+    const tabAutomatico = document.getElementById("tab-automatico");
+    const btnRetirar = document.getElementById("btn-retirar");
+    const inputRondas = document.querySelector(".input-rondas-auto");
+    let M = 1;  // número de minas
+    let S = 0;    // aciertos seguros
+    let multiplicadorActual = 1.00;
+    let bloqueado = false;
+    let juegoActivo = false;
+    let minas = [];
+    let alertaRetiroActiva = null;
+    let saldoTotal = 0;   // saldo acumulado
+    let saldoNeto = 0;    // variación neta (última jugada)
+    let monto = 1; // valor numérico del input
+    let modoAutomatico = false;
+    let casillasElegidas = [];
+    let detenerAuto = false;
+    let modoActual = "manual";
+
+    btnAutoConfirmar.addEventListener("click", originalAutoConfirmarHandler);
+
+    function cerrarAlerta() {
+        document.getElementById("alerta-apuesta").classList.add("hidden");
+    }
+
+    function detenerHandler() {
+        detenerAuto = true;
+        btnAutoConfirmar.disabled = true;
+        btnAutoConfirmar.textContent = "Deteniendo...";
+        reiniciarEstadoJuego();
+    }
+
+    function mostrarAlertaApuesta() {
+        const alerta = document.getElementById("alerta-apuesta");
+        const mensaje = alerta.querySelector(".mensaje-alerta");
+
+        alerta.classList.add("visible");
+        alerta.classList.remove("hidden");
+    }
+
+    async function originalAutoConfirmarHandler() {
+        if (!modoAutomatico) {
+            modoAutomatico = true;
+            bloqueado = false;
+            juegoActivo = true;
+            casillasElegidas = [];
+            reiniciarJuegoVisual();
+            btnAutoConfirmar.textContent = "Confirmar";
+            desactivarInputApuesta();
+            return;
+        }
+
+        if (casillasElegidas.length === 0) return;
+
+        const rondas = parseInt(document.getElementById("cantidad-rondas").value, 10);
+        if (isNaN(rondas) || rondas < 1) {
+            mostrarAlertaApuesta();
+            activarInputApuesta();
+            return;
+        }
+
+        bloquearCambioModo(true);
+        btnAutoConfirmar.disabled = false;
+        btnAutoConfirmar.textContent = "Detener";
+
+        // ✅ redefinir comportamiento para detener
+        detenerAuto = false;
+        btnAutoConfirmar.removeEventListener("click", originalAutoConfirmarHandler);
+        btnAutoConfirmar.addEventListener("click", detenerHandler);
+
+        for (let i = 0; i < rondas; i++) {
+            if (detenerAuto) break;
+
+            await ejecutarRondaAutomatica();
+            document.getElementById("cantidad-rondas").value = rondas - i - 1;
+        }
+
+        // ✅ restaurar estado
+        modoAutomatico = false;
+        detenerAuto = false;
+        btnAutoConfirmar.textContent = "Apuesta automática";
+        btnAutoConfirmar.disabled = false;
+
+        btnAutoConfirmar.removeEventListener("click", detenerHandler);
+        btnAutoConfirmar.addEventListener("click", originalAutoConfirmarHandler);
+
+        activarInputApuesta();
+        bloquearCambioModo(false);
+        reiniciarEstadoJuego();
+    }
+
+    function procesarDerrota() {
+
+        casillasElegidas.forEach(indice => {
+            if (minas.includes(indice)) {
+                casillas[indice].classList.add("mina-visible-derrota");
+            }
+        });
+
+        agregarDerrota();
+        desplazarCarrusel();
+
+        const montoReal = parseFloat(montoInput.value);
+        saldoTotal -= montoReal;
+        saldoNeto -= montoReal;
+
+        actualizarIndicadorNeto();
+        mostrarCambioSaldo(-montoReal);
+
+        multiplicadorActual = 1.00;
+        S = 0;
+        bloqueado = false;
+        juegoActivo = false;
+        botonApostar.textContent = "Apostar";
+        activarInputApuesta();
+    }
+
+    function procesarRetiro() {
+        multiplicadorActual = 1.00;
+        for (let i = 0; i < casillasElegidas.length; i++) {
+            const factor = (N - i) / (N - M - i);
+            multiplicadorActual *= factor;
+        }
+        const ganancia = calcularSaldoGanado();
+        const montoReal = parseFloat(montoInput.value);
+        const neto = ganancia - montoReal;
+
+        saldoTotal += neto;
+        saldoNeto += neto;
+
+        actualizarIndicadorNeto();
+        mostrarCambioSaldo(neto);
+        mostrarAlertaRetiro(multiplicadorActual * 0.99, ganancia);
+        agregarCoeficiente((multiplicadorActual * 0.99).toFixed(2));
+
+        multiplicadorActual = 1.00;
+        S = 0;
+        bloqueado = false;
+
+        if (!modoAutomatico) {
+            juegoActivo = false;
+            botonApostar.textContent = "Apostar";
+            activarInputApuesta();
+        }
+
+    }
+
+    function bloquearCambioModo(bloquear) {
+        tabManual.disabled = bloquear;
+        tabAutomatico.disabled = bloquear;
+    }
+
+    function reiniciarJuegoVisual() {
+        // Limpiar casillas
+        casillas.forEach(c => {
+            c.classList.remove("activo", "mina-visible", "mina-perdida", "mina-visible-derrota");
+            c.textContent = "";
+        });
+
+        // Eliminar alerta de retiro
+        if (alertaRetiroActiva) {
+            alertaRetiroActiva.remove();
+            alertaRetiroActiva = null;
+        }
+
+        // Reiniciar historial
+        reiniciarHistorialCoeficientes();
+    }
+
+    async function ejecutarRondaAutomatica() {
+        reiniciarJuegoVisual();
+        bloqueado = false;
+        juegoActivo = true;
+        S = 0;
+        multiplicadorActual = 1.00;
+
+        casillas.forEach(c => c.classList.remove("activo", "mina"));
+        if (alertaRetiroActiva) {
+            alertaRetiroActiva.remove();
+            alertaRetiroActiva = null;
+        }
+
+        reiniciarHistorialCoeficientes();
+        generarMinas();
+
+        // ✅ Mostrar casillas elegidas
+        casillasElegidas.forEach(i => {
+            casillas[i].classList.add("activo");
+        });
+
+        // ✅ Mostrar minas generadas
+        minas.forEach(indice => {
+            casillas[indice].classList.add("mina-visible");
+        });
+
+        const hayMina = casillasElegidas.some(i => minas.includes(i));
+        if (hayMina) {
+            casillasElegidas.forEach(i => {
+                if (minas.includes(i)) {
+                    casillas[i].classList.add("mina-visible-derrota");
+                }
+            });
+            procesarDerrota();
+            desactivarInputApuesta();
+        } else {
+            multiplicadorActual = 1.00;
+            for (let j = 0; j < casillasElegidas.length; j++) {
+                const factor = (N - j) / (N - M - j);
+                multiplicadorActual *= factor;
+            }
+            procesarRetiro();
+            desactivarInputApuesta();
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 500));
+    }
+
+    btnAutoConfirmar.addEventListener("click", async () => {
+        const originalAutoConfirmarHandler = async () => {
+            if (!modoAutomatico) {
+                modoAutomatico = true;
+                bloqueado = false;
+                juegoActivo = true;
+                casillasElegidas = [];
+                reiniciarJuegoVisual();
+                btnAutoConfirmar.textContent = "Confirmar";
+                desactivarInputApuesta();
+                return;
+            }
+
+            if (casillasElegidas.length === 0) return;
+
+            const rondas = parseInt(document.getElementById("cantidad-rondas").value, 10);
+            if (isNaN(rondas) || rondas < 1) return;
+
+            bloquearCambioModo(true);
+            btnAutoConfirmar.disabled = false;
+            btnAutoConfirmar.textContent = "Detener";
+
+            // ✅ redefinir comportamiento para detener
+            detenerAuto = false;
+            btnAutoConfirmar.onclick = () => {
+                detenerAuto = true;
+                btnAutoConfirmar.disabled = true;
+                btnAutoConfirmar.textContent = "Deteniendo...";
+            };
+
+            for (let i = 0; i < rondas; i++) {
+                if (detenerAuto) break;
+
+                await ejecutarRondaAutomatica();
+                document.getElementById("cantidad-rondas").value = rondas - i - 1;
+            }
+
+            // ✅ restaurar estado
+            modoAutomatico = false;
+            detenerAuto = false;
+            btnAutoConfirmar.textContent = "Apuesta automática";
+            btnAutoConfirmar.disabled = false;
+            btnAutoConfirmar.onclick = originalAutoConfirmarHandler;
+            activarInputApuesta();
+            bloquearCambioModo(false);
+        };
+
+    });
+
+    ajusteMitad.addEventListener("click", () => {
+        let valor = parseFloat(montoInput.value);
+        if (isNaN(valor)) valor = 0;
+
+        valor = Math.max(1, valor / 2);
+        monto = valor; // ✅ actualiza la variable
+        montoInput.value = valor.toFixed(2); // ✅ actualiza el input visual
+    });
+
+    ajusteDoble.addEventListener("click", () => {
+        let valor = parseFloat(montoInput.value);
+        if (isNaN(valor)) valor = 0;
+
+        valor = valor * 2;
+        monto = valor; // ✅ actualiza la variable
+        montoInput.value = valor.toFixed(2); // ✅ actualiza el input visual
+    });
+
+    ajusteMax.addEventListener("click", () => {
+        monto = 10000;
+        montoInput.value = monto.toFixed(2);
+    });
+
+    function generarMinas() {
+        minas = [];
+        while (minas.length < M) {
+            let indice = Math.floor(Math.random() * casillas.length);
+            if (!minas.includes(indice)) {
+                minas.push(indice);
+                // No se agrega ninguna clase visual
+            }
+        }
+    }
+
+    function actualizarDatosMines() {
+        const monto = parseFloat(montoInput.value);
+        if (isNaN(monto)) return;
+
+        // Calcular ganancia esperada con multiplicador actual
+        const ganancia = monto * multiplicadorActual * 0.99;
+
+        // Actualizar botón
+        if (juegoActivo && S > 0) {
+            botonApostar.textContent = `Retirar: $${ganancia.toFixed(2)}`;
+        } else {
+            botonApostar.textContent = "Apostar";
+        }
+
+        // Actualizar visuales si tenés elementos como estos:
+        const gananciaEsperadaEl = document.getElementById("ganancia-esperada");
+        const multiplicadorEl = document.getElementById("multiplicador");
+        const probabilidadEl = document.getElementById("probabilidad");
+
+        if (gananciaEsperadaEl) gananciaEsperadaEl.textContent = ganancia.toFixed(2);
+        if (multiplicadorEl) multiplicadorEl.textContent = (multiplicadorActual * 0.99).toFixed(2);
+
+        // Calcular probabilidad si querés mostrarla
+        const probabilidad = ((N - M - S) / (N - S)) * 100;
+        if (probabilidadEl && juegoActivo) {
+            probabilidadEl.textContent = `${Math.round(probabilidad)}%`;
+        }
+    }
+
+    casillas.forEach((casilla, index) => {
+        casilla.addEventListener("click", () => {
+
+            if (!juegoActivo || bloqueado) return;
+            if (bloqueado) return;
+
+            if (modoAutomatico) {
+                // ✅ Si ya está seleccionada, la deseleccionamos
+                if (casillasElegidas.includes(index)) {
+                    casillas[index].classList.remove("activo");
+                    casillasElegidas = casillasElegidas.filter(i => i !== index);
+                    return;
+                }
+
+                // ✅ Si no está seleccionada, la agregamos
+                if (casillasElegidas.length >= N - M) return;
+
+                casillas[index].classList.add("activo");
+                casillasElegidas.push(index);
+                return;
+            }
+
+            const esMina = minas.includes(index);
+            const yaActiva = casilla.classList.contains("activo");
+
+            if (yaActiva) return;
+
+            if (esMina) {
+                bloqueado = true;
+
+                casilla.classList.add("mina-visible");
+
+                if (!modoAutomatico && minas.includes(index)) {
+                    // ✅ Mostrar todas las minas
+                    minas.forEach(indice => {
+                        casillas[indice].classList.add("mina-visible");
+                    });
+
+                    // ✅ Resaltar la mina detonada
+                    casillas[index].classList.add("mina-visible-derrota");
+
+                    // ✅ Procesar derrota como siempre
+                    procesarDerrota();
+                    return;
+                }
+
+                multiplicadorActual = 1.00;
+                S = 0;
+
+                const montoReal = parseFloat(montoInput.value);
+
+                saldoTotal -= montoReal;
+                saldoNeto -= montoReal;
+                actualizarIndicadorNeto();
+                mostrarCambioSaldo(-montoReal);
+                activarInputApuesta()
+
+                botonApostar.textContent = "Apostar";
+                juegoActivo = false;
+
+                return;
+
+            }
+
+            // ✅ Casilla segura
+            casilla.classList.add("activo");
+
+            botonApostar.classList.remove("deshabilitado");
+
+            // ✅ Calcular factor según probabilidad
+            const factor = (N - S) / (N - M - S);
+            multiplicadorActual *= factor;
+
+            // ✅ Incrementar aciertos seguros
+            S++;
+
+            if (S === 1) {
+                botonApostar.textContent = `Retirar: $${calcularSaldoGanado().toFixed(2)}`;
+            }
+
+            // ✅ Aplicar descuento emocional del 1%
+            const multiplicadorVisual = multiplicadorActual * 0.99;
+            const multiplicadorVisualT = (multiplicadorActual * 0.99).toFixed(2);
+            agregarCoeficiente(multiplicadorVisualT);
+
+            botonApostar.textContent = `Retirar: $${calcularSaldoGanado().toFixed(2)}`;
+
+            if (!modoAutomatico && S === N - M) {
+                mostrarAlertaRetiro(multiplicadorVisual, multiplicadorVisual);
+                botonApostar.textContent = "Apostar";
+                juegoActivo = false;
+                activarInputApuesta();
+            }
+        });
+    });
+
+    function agregarCoeficiente(multiplicador) {
+        const historial = document.getElementById("historial-coeficientes");
+        const placeholder = historial.querySelector(".placeholder");
+        if (placeholder) placeholder.remove();
+
+        const nuevoSpan = document.createElement("span");
+        nuevoSpan.classList.add("cara-win", "animado");
+        nuevoSpan.textContent = `x${multiplicador}`;
+
+        historial.appendChild(nuevoSpan);
+        desplazarCarrusel();
+    }
+
+    function agregarDerrota() {
+        const historial = document.getElementById("historial-coeficientes");
+        const placeholder = historial.querySelector(".placeholder");
+        if (placeholder) placeholder.remove();
+
+        const derrotaSpan = document.createElement("span");
+        derrotaSpan.classList.add("loss", "animado");
+        derrotaSpan.textContent = "x0.00";
+
+        historial.appendChild(derrotaSpan);
+    }
+
+    function reiniciarHistorialCoeficientes() {
+        const historial = document.getElementById("historial-coeficientes");
+        historial.innerHTML = "";
+
+        const placeholder = document.createElement("span");
+        placeholder.classList.add("placeholder");
+        placeholder.textContent = "Los resultados de los juegos se mostrarán aquí";
+        historial.appendChild(placeholder);
+    }
+
+    function desplazarCarrusel() {
+        const wrapper = document.querySelector(".multiplicadores-wrapper");
+        const contenedor = document.getElementById("historial-coeficientes");
+
+        const wrapperWidth = wrapper.offsetWidth;
+        const contenidoWidth = contenedor.scrollWidth;
+
+        if (contenidoWidth > wrapperWidth) {
+            const exceso = contenidoWidth - wrapperWidth;
+            contenedor.style.transform = `translateX(-${exceso}px)`;
+        } else {
+            contenedor.style.transform = `translateX(0)`;
+        }
+    }
+
+    function mostrarAlertaRetiro(coeficiente, montoInput) {
+        const panelJuego = document.querySelector(".panel-juego");
+        if (!panelJuego) return;
+
+        // ✅ eliminar alerta anterior si existe
+        if (alertaRetiroActiva) {
+            alertaRetiroActiva.remove();
+            alertaRetiroActiva = null;
+        }
+
+        const alerta = document.createElement("div");
+        alerta.classList.add("alerta-retiro");
+
+        alerta.innerHTML = `
+    <div class="alerta-retiro-contenido">
+      <div class="coeficiente">x${coeficiente.toFixed(2)}</div>
+      <hr class="divisor-retiro" />
+      <div class="monto">$${montoInput.toFixed(2)}</div>
+    </div>
+  `;
+
+        panelJuego.style.position = "relative";
+        panelJuego.appendChild(alerta);
+
+        setTimeout(() => {
+            alerta.classList.add("visible");
+        }, 10);
+
+        // ✅ guardar referencia
+        alertaRetiroActiva = alerta;
+    }
+
+    triggerMinas.addEventListener("click", () => {
+        listaMinas.style.display = listaMinas.style.display === "block" ? "none" : "block";
+    });
+
+    listaMinas.addEventListener("click", (e) => {
+        if (e.target.tagName === "LI") {
+            const valor = parseInt(e.target.getAttribute("data-value"));
+            triggerMinas.textContent = valor;
+            listaMinas.style.display = "none";
+
+            // 🔗 Actualizar número de minas
+            M = valor;
+
+            botonApostar.textContent = "Apostar";
+            juegoActivo = false;
+            multiplicadorActual = 1.00;
+            S = 0;
+
+        }
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".dropdown-minas-wrapper")) {
+            listaMinas.style.display = "none";
+        }
+    });
+
+    botonApostar.addEventListener("click", () => {
+
+        if (!juegoActivo) {
+            reiniciarJuegoVisual();
+            // Iniciar juego
+            bloqueado = false;
+            juegoActivo = true;
+            desactivarInputApuesta();
+            S = 0;
+            multiplicadorActual = 1.00;
+
+            casillas.forEach(c => c.classList.remove("activo", "mina"));
+            if (alertaRetiroActiva) {
+                alertaRetiroActiva.remove();
+                alertaRetiroActiva = null;
+            }
+
+
+            reiniciarHistorialCoeficientes();
+            generarMinas();
+            actualizarDatosMines();
+            return;
+        }
+
+        // Retirar
+        const ganancia = calcularSaldoGanado();
+        const montoReal = parseFloat(montoInput.value);
+        const neto = ganancia - montoReal;
+
+        saldoTotal += neto;
+        saldoNeto += neto;
+
+        activarInputApuesta()
+        actualizarIndicadorNeto();
+        mostrarCambioSaldo(neto);
+        mostrarAlertaRetiro(multiplicadorActual * 0.99, ganancia);
+
+        minas.forEach(indice => {
+            casillas[indice].classList.add("mina-visible");
+        });
+
+        multiplicadorActual = 1.00;
+        S = 0;
+        bloqueado = false;
+        juegoActivo = false;
+        botonApostar.textContent = "Apostar";
+    });
+
+    function calcularSaldoGanado() {
+        const valor = parseFloat(montoInput.value);
+        if (isNaN(valor)) return 0;
+        return valor * multiplicadorActual * 0.99;
+    }
+
+    montoInput.addEventListener("blur", () => {
+        let valor = parseFloat(montoInput.value);
+        if (isNaN(valor)) valor = 0;
+
+        monto = valor; // ✅ actualiza el número
+        montoInput.value = valor.toFixed(2); // ✅ mantiene el input visual limpio
+    });
+
+    function mostrarCambioSaldo(cantidad) {
+        const wrapper = document.getElementById("saldo-flotante-wrapper");
+
+        const flotante = document.createElement("span");
+        flotante.className = "saldo-flotante";
+        flotante.textContent = cantidad > 0 ? `+${cantidad.toFixed(2)}` : `${cantidad.toFixed(2)}`;
+        flotante.style.color = cantidad > 0 ? "#f5a745" : "#ff4c4c";
+
+        wrapper.appendChild(flotante);
+
+        setTimeout(() => {
+            wrapper.removeChild(flotante);
+        }, 800);
+    }
+
+    function actualizarIndicadorNeto() {
+        const netoEl = document.getElementById("valor-neto");
+
+        const esPositivo = saldoNeto > 0;
+        const esNegativo = saldoNeto < 0;
+
+        let texto = "";
+
+        if (esPositivo) {
+            texto = `+$${saldoNeto.toFixed(2)}`;
+            netoEl.classList.add("positivo");
+            netoEl.classList.remove("negativo");
+        } else if (esNegativo) {
+            texto = `-$${Math.abs(saldoNeto).toFixed(2)}`;
+            netoEl.classList.add("negativo");
+            netoEl.classList.remove("positivo");
+        } else {
+            texto = `$0.00`;
+            netoEl.classList.remove("positivo", "negativo");
+        }
+
+        netoEl.textContent = texto;
+    }
+
+    function desactivarInputApuesta() {
+        montoInput.disabled = true;
+        montoInput.classList.add("deshabilitado");
+        ajusteMitad.disabled = true;
+        ajusteDoble.disabled = true;
+        ajusteMax.disabled = true;
+        ajusteMitad.classList.add("deshabilitado");
+        ajusteDoble.classList.add("deshabilitado");
+        ajusteMax.classList.add("deshabilitado");
+        botonApostar.classList.add("deshabilitado");
+        triggerMinas.classList.add("deshabilitado");
+        tabManual.disabled = true;
+        tabAutomatico.disabled = true;
+        inputRondas.classList.add("deshabilitado");
+    }
+
+    function activarInputApuesta() {
+        montoInput.disabled = false;
+        montoInput.classList.remove("deshabilitado");
+        ajusteMitad.disabled = false;
+        ajusteDoble.disabled = false;
+        ajusteMax.disabled = false;
+        ajusteMitad.classList.remove("deshabilitado");
+        ajusteDoble.classList.remove("deshabilitado");
+        ajusteMax.classList.remove("deshabilitado");
+        botonApostar.classList.remove("deshabilitado");
+        triggerMinas.classList.remove("deshabilitado");
+        tabManual.disabled = false;
+        tabAutomatico.disabled = false;
+        inputRondas.classList.remove("deshabilitado");
+    }
+
+    tabManual.addEventListener("click", () => {
+        modoActual = "manual";
+        tabManual.classList.add("activo");
+        tabAutomatico.classList.remove("activo");
+
+        btnRetirar.style.display = "inline-block";
+        btnAutoConfirmar.style.display = "none";
+        inputRondas.style.display = "none"; // ✅ ocultar en modo manual
+
+        reiniciarJuegoVisual();
+    });
+
+    tabAutomatico.addEventListener("click", () => {
+        modoActual = "automatico";
+        tabAutomatico.classList.add("activo");
+        tabManual.classList.remove("activo");
+
+        btnRetirar.style.display = "none";
+        btnAutoConfirmar.style.display = "inline-block";
+        inputRondas.style.display = "flex"; // ✅ mostrar en modo automático
+
+        reiniciarJuegoVisual();
+    });
+
+    function reiniciarEstadoJuego() {
+        juegoActivo = false;
+        bloqueado = false;
+        S = 0;
+        multiplicadorActual = 1.00;
+        minas = [];
+        casillasElegidas = [];
+
+        casillas.forEach(c => {
+            c.classList.remove("activo", "mina", "mina-visible", "mina-visible-derrota");
+            c.textContent = "";
+        });
+
+        botonApostar.textContent = "Apostar";
+
+        if (alertaRetiroActiva) {
+            alertaRetiroActiva.remove();
+            alertaRetiroActiva = null;
+        }
+
+        reiniciarHistorialCoeficientes();
+        activarInputApuesta();
+    }
+
+</script>
+
+</html>

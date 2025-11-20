@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coinara | Mines</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="bl.css">
+
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a class="logo" href="home.html">Coinara</a>
+
+            <div class="playing">
+                <div class="play-button">
+                    <div class="countdown">Juegos</div>
+                </div>
+                <div class="play-button">
+                    <div class="countdown">Jackpots</div>
+                </div>
+            </div>
+
+            <button class="promo-button">
+                <h4>Tu próximo Rakeback</h4>
+                <div class="countdown">20h 32m 40s</div>
+            </button>
+
+            <nav class="info-nav">
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Juegos</a></li>
+                    <li><a href="#">Club VIP</a></li>
+                    <li><a href="#">Soporte en Vivo</a></li>
+                    <li><a href="#">Mis Bonos</a></li>
+                </ul>
+            </nav>
+
+            <nav class="info-nav">
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Promociones</a></li>
+                    <li><a href="#">Patrocinios</a></li>
+                    <li><a href="#">Licencias y Seguridad</a></li>
+                    <li><a href="#">Reseñas</a></li>
+                    <li><a href="#">Noticias</a></li>
+                </ul>
+            </nav>
+
+            <div class="language-selector">
+                <label for="idioma">Idioma:</label>
+                <select id="idioma">
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="coinflip.html">Inicio</a></li>
+                            <li><a href="dice.html">Perfil</a></li>
+                            <li><a href="mines.html">Bonos</a></li>
+                            <li><a href="bl.html">Club VIP</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="saldo">
+                        <span class="label">Tu Saldo</span>
+                        <span class="monto">$1677.73</span>
+                    </div>
+                    <button class="depositar">Retiro</button>
+                    <div class="user-widget">
+                        <img src="imagenes/dragon.png" alt="Avatar Coinara" class="avatar" />
+                        <button class="notificaciones">
+                            🔔
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <main class="content">
+
+                <section class="coinflip-header">
+                    <div class="coinflip-bar">
+                        <a href="#" class="coinflip-back">← Ver todo</a>
+                        <div class="coinflip-title">
+                            <span class="coin-icon">🪙</span>
+                            <h2>COINFLIP</h2>
+                        </div>
+                        <a href="#" class="coinflip-guide">🔊 Guía</a>
+                    </div>
+                </section>
+
+                <section class="coinara-juego">
+
+                    <div class="mesa-blackjack">
+
+                        <div id="mesa" class="mesa">
+                            <div class="carta-volteada">
+
+                                <div class=" card back">
+                                    <div class="back-frame">
+                                        <!-- Inner navy border -->
+                                        <div class="back-inner">
+                                            <!-- Pattern tile (SVG) -->
+                                            <svg class="back-pattern" viewBox="0 0 120 180" preserveAspectRatio="none">
+                                                <defs>
+                                                    <!-- Pattern tile: 24x24 -->
+                                                    <pattern id="tile" x="0" y="0" width="24" height="24"
+                                                        patternUnits="userSpaceOnUse">
+                                                        <!-- Background teal field -->
+                                                        <rect x="0" y="0" width="24" height="24" fill="var(--teal)">
+                                                        </rect>
+
+                                                        <!-- Lattice diamond outline (darker teal) -->
+                                                        <path d="M12 1 L23 12 L12 23 L1 12 Z" fill="none"
+                                                            stroke="var(--teal-dark)" stroke-width="1.6"></path>
+
+                                                        <!-- Inner cross (dark teal) -->
+                                                        <path d="M12 6 L12 18 M6 12 L18 12" stroke="var(--teal-dark)"
+                                                            stroke-width="1.6" stroke-linecap="round"></path>
+
+                                                        <!-- White star at intersections (placed at tile corners and center) -->
+                                                        <!-- center -->
+                                                        <g fill="var(--white)" opacity="0.9"
+                                                            transform="translate(12,12)">
+                                                            <path d="M0,-2 L0,2 M-2,0 L2,0" stroke="var(--white)"
+                                                                stroke-width="1" stroke-linecap="round"></path>
+                                                            <path d="M0,-3 L0,3 M-3,0 L3,0" stroke="var(--white)"
+                                                                stroke-width="0.6" stroke-linecap="round"
+                                                                transform="rotate(45)"></path>
+                                                        </g>
+                                                        <!-- top-left corner -->
+                                                        <g fill="var(--white)" opacity="0.9" transform="translate(0,0)">
+                                                            <path d="M0,-2 L0,2 M-2,0 L2,0" stroke="var(--white)"
+                                                                stroke-width="1" stroke-linecap="round"></path>
+                                                            <path d="M0,-3 L0,3 M-3,0 L3,0" stroke="var(--white)"
+                                                                stroke-width="0.6" stroke-linecap="round"
+                                                                transform="rotate(45)"></path>
+                                                        </g>
+                                                        <!-- top-right corner -->
+                                                        <g fill="var(--white)" opacity="0.9"
+                                                            transform="translate(24,0)">
+                                                            <path d="M0,-2 L0,2 M-2,0 L2,0" stroke="var(--white)"
+                                                                stroke-width="1" stroke-linecap="round"></path>
+                                                            <path d="M0,-3 L0,3 M-3,0 L3,0" stroke="var(--white)"
+                                                                stroke-width="0.6" stroke-linecap="round"
+                                                                transform="rotate(45)"></path>
+                                                        </g>
+                                                        <!-- bottom-left corner -->
+                                                        <g fill="var(--white)" opacity="0.9"
+                                                            transform="translate(0,24)">
+                                                            <path d="M0,-2 L0,2 M-2,0 L2,0" stroke="var(--white)"
+                                                                stroke-width="1" stroke-linecap="round"></path>
+                                                            <path d="M0,-3 L0,3 M-3,0 L3,0" stroke="var(--white)"
+                                                                stroke-width="0.6" stroke-linecap="round"
+                                                                transform="rotate(45)"></path>
+                                                        </g>
+                                                        <!-- bottom-right corner -->
+                                                        <g fill="var(--white)" opacity="0.9"
+                                                            transform="translate(24,24)">
+                                                            <path d="M0,-2 L0,2 M-2,0 L2,0" stroke="var(--white)"
+                                                                stroke-width="1" stroke-linecap="round"></path>
+                                                            <path d="M0,-3 L0,3 M-3,0 L3,0" stroke="var(--white)"
+                                                                stroke-width="0.6" stroke-linecap="round"
+                                                                transform="rotate(45)"></path>
+                                                        </g>
+                                                    </pattern>
+                                                </defs>
+
+                                                <!-- Fill the card with the repeated pattern -->
+                                                <rect x="0" y="0" width="120" height="180" fill="url(#tile)"></rect>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="mano dealer">
+                                <div class="zona-cartas"></div>
+                                <div class="contador">0</div>
+                            </div>
+
+                            <div class="mano jugador">
+                                <div class="zona-cartas"></div>
+                                <div class="contador">0</div>
+                            </div>
+
+
+                            <div id="acciones" class="acciones-jugador">
+                                <button id="btn-hit">Pedir</button>
+                                <button id="btn-stand">Plantarse</button>
+                                <button id="btn-double">Doblar</button>
+                                <button id="btn-split">Dividir</button>
+                            </div>
+
+                            <div class="grupo-apuestas">
+                                <div class="apuesta lateral izquierda" id="apuesta-par">PP</div>
+                                <div class="apuesta central" id="apuesta-central">+</div>
+                                <div class="apuesta lateral derecha">21 + 3</div>
+                            </div>
+
+
+                        </div>
+
+                        <div class="jugador-area">
+                            <div class="mesa-inferior">
+                                <div id="indicador-ganancia" class="indicador-ganancia">$1000</div>
+
+                                <div class="acciones-apuesta">
+                                    <button class="btn-apuesta" id="btn-deshacer">Deshacer</button>
+                                    <button class="btn-apuesta" id="btn-repetir">Repetir apuesta</button>
+                                    <button class="btn-apuesta jugar" id="boton-jugar">Jugar</button>
+                                    <button class="btn-apuesta doble" id="btn-x2">x2 Doble</button>
+                                </div>
+
+                                <div class="fichas">
+                                    <button class="ficha ficha-10" data-monto="10">$10</button>
+                                    <button class="ficha ficha-25" data-monto="25">$25</button>
+                                    <button class="ficha ficha-100" data-monto="100">$100</button>
+                                    <button class="ficha ficha-200" data-monto="500">$500</button>
+                                    <button class="ficha ficha-1000" data-monto="1000">$1k</button>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="desplegable-completo">
+                        <div class="coinflip-barra">
+                            <div class="coinflip-toggle">
+                                <div class="coinflip-izquierda">
+                                    <h2>Coinglip Original de Coinara</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="coinflip-contenido">
+                            <div class="coinflip-grid">
+                                <div class="coinflip-imagen-wrapper">
+                                    <img src="imagenes/coinflip-coinara.png" alt="Coinflip Originals"
+                                        class="coinflip-imagen" />
+                                </div>
+                                <div class="coinflip-texto">
+                                    <h4 class="coinflip-titulo">🪙 Coinglip Original de Coinara</h4>
+                                    <p>
+                                        Coinara presenta una experiencia exclusiva con su juego original: Coinflip. Este
+                                        juego combina simplicidad y emoción en una mecánica directa pero estratégica. El
+                                        jugador elige entre dos opciones: “Cara” o “Cruz”. Una vez realizada la apuesta,
+                                        se lanza la moneda. Si el resultado coincide con la elección, el jugador gana y
+                                        puede decidir entre retirar sus ganancias o continuar apostando para
+                                        multiplicarlas.
+                                    </p>
+                                    <p>
+                                        Cada ronda adicional aumenta el potencial de recompensa, pero también el riesgo.
+                                        Coinflip está diseñado para ofrecer decisiones rápidas, tensión progresiva y una
+                                        estética envolvente que refuerza la experiencia de juego. Ideal para quienes
+                                        buscan adrenalina con control
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="seccion-reseñas">
+                    <h2>Reseñas</h2>
+                    <div class="reseñas-grid">
+                        <div class="reseña-card">
+                            <p class="usuario">olive*** <span>(Jugador desde 2024)</span></p>
+                            <p class="texto">Huge shoutout to Coinara! Con mis ganancias me compré el auto de mis
+                                sueños.</p>
+                        </div>
+                        <div class="reseña-card">
+                            <p class="usuario">hap10*** <span>(Jugador desde 2023)</span></p>
+                            <p class="texto">Deposité $4,000 y gané $30,000. ¡Me compré un reloj de lujo!</p>
+                        </div>
+                        <div class="reseña-card">
+                            <p class="usuario">1shaw*** <span>(Jugador desde 2025)</span></p>
+                            <p class="texto">Gracias Coinara, ¡son los mejores! Estoy viviendo como nunca.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="footer">
+                    <div class="footer-grid">
+                        <div class="footer-col">
+                            <h4>Principal</h4>
+                            <ul>
+                                <li><a href="#">Juegos</a></li>
+                                <li><a href="#">Jackpots</a></li>
+                                <li><a href="#">Promociones</a></li>
+                                <li><a href="#">Club VIP</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Equipo</h4>
+                            <ul>
+                                <li><a href="#">Sobre Nosotros</a></li>
+                                <li><a href="#">Patrocinios</a></li>
+                                <li><a href="#">Redes</a></li>
+                                <li><a href="#">Soporte en Vivo</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Información</h4>
+                            <ul>
+                                <li><a href="#">Política de Privacidad</a></li>
+                                <li><a href="#">Términos de Servicio</a></li>
+                                <li><a href="#">Licencias y Seguridad</a></li>
+                                <li><a href="#">Política AML</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Perfil</h4>
+                            <ul>
+                                <li><a href="#">Depósito</a></li>
+                                <li><a href="#">Retiro</a></li>
+                                <li><a href="#">Bonos</a></li>
+                                <li><a href="#">Configuración</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col soporte">
+                            <h4>Soporte 24/7</h4>
+                            <p>¿Tienes preguntas? Contáctanos en cualquier momento.</p>
+                            <button class="btn-soporte">Escríbenos</button>
+                        </div>
+                    </div>
+                    <!--<div class="footer-logos">
+                        <img src="bitcoin.svg" alt="Bitcoin">
+                        <img src="ethereum.svg" alt="Ethereum">
+                        <img src="tether.svg" alt="Tether">
+                        <img src="ripple.svg" alt="Ripple">
+                        <img src="tron.svg" alt="TRON">
+                    </div>-->
+                </footer>
+
+                <div class="footer-legal">
+                    <div class="footer-top">
+                        <div class="logo-footer">Coinara</div>
+                        <div class="footer-lang">
+                            <span>Idioma:</span>
+                            <button class="lang-btn">ES</button>
+                            <button class="lang-btn">EN</button>
+                        </div>
+                    </div>
+
+                    <div class="footer-info">
+                        <p><strong>© 2025 Coinara | Todos los derechos reservados.</strong></p>
+                        <p>
+                            Coinara.pro es propiedad y está operado por Coinara Gaming B.V., número de registro: 157372,
+                            dirección registrada: Korporoweg 10, Willemstad, Curazao.
+                        </p>
+                        <p>
+                            La empresa agente de pagos es Medium Rare Limited con dirección 7-9 Riga Feraiou, LIZANTIA
+                            COURT, Oficina 310,
+                            Agioi Omologites, 1087 Nicosia, Chipre y número de registro: HE 379741.
+                        </p>
+                        <p>Coinara es un símbolo de transparencia en el juego y pagos instantáneos.</p>
+                        <p>
+                            <strong>Soporte: </strong><a href="mailto:support@coinara.com">support@coinara.com</a> |
+                            <strong>Atención: </strong><a href="mailto:soporte@coinara.com">soporte@coinara.com</a> |
+                            <strong>Quejas: </strong><a href="mailto:quejas@coinara.com">quejas@coinara.com</a>
+                        </p>
+                    </div>
+
+                    <div class="footer-logos">
+                        <!-- <img src="responsible.svg" alt="Juego Responsable"> -->
+                        <!-- <img src="hub88.svg" alt="Hub88"> -->
+                        <!-- <img src="betblocker.svg" alt="Betblocker"> -->
+                        <!-- <img src="18plus.svg" alt="18+"> -->
+                        <!-- <img src="gcb.svg" alt="GCB"> -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="alerta-apuesta hidden" id="alerta-apuesta">
+        <span class="icono-alerta">⚠️</span>
+        <span class="mensaje-alerta">Por favor ingresa un número de rondas mayor a <strong>0</strong>.</span>
+        <button class="cerrar-alerta" onclick="cerrarAlerta()">✕</button>
+    </div>
+</body>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const barra = document.querySelector(".");
+        const toggle = barra.querySelector(".coinfdesplegable-completolip-toggle");
+        const contenido = barra.querySelector(".coinflip-contenido");
+
+        toggle.addEventListener("click", () => {
+            contenido.classList.toggle("mostrar");
+        });
+    });
+</script>
+
+<script>
+
+    let jugadorSePaso = false;
+    let historialApuestas = []; // guarda cada monto agregado en esta ronda
+    let totalApuesta = 0;
+    let apuestaAnterior = 0;    // guarda el total de la ronda anterior
+
+    let totalApuestaPP = 0;
+    let historialApuestasPP = [];
+
+    deshabilitarAcciones();
+
+    const palos = ["♥", "♦", "♣", "♠"];
+    const rangos = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+
+    function generarCartaHTML(rango, palo) {
+        const carta = document.createElement("div");
+        carta.className = "card";
+        carta.setAttribute("data-rank", rango);
+        carta.setAttribute("data-suit", palo);
+
+        const esquinaTL = `<div class="corner tl">${rango}<br>${palo}</div>`;
+        const esquinaBR = `<div class="corner br">${rango}<br>${palo}</div>`;
+
+        let contenido = "";
+
+        if (rango === "A") {
+            contenido = `<div class="pips"><span class="pip ace-center">${palo}</span></div>`;
+        } else if (["J", "Q", "K"].includes(rango)) {
+            contenido = `<div class="face"><span class="figure">${rango}</span></div>`;
+        } else {
+            contenido = `<div class="pips">${generarPips(rango, palo)}</div>`;
+        }
+
+        carta.innerHTML = esquinaTL + esquinaBR + contenido;
+        return carta;
+    }
+
+    function generarPips(rango, palo) {
+        const pip = (clase) => `<span class="pip ${clase}">${palo}</span>`;
+        switch (rango) {
+            case "2": return pip("top-center") + pip("bottom-center");
+            case "3": return pip("top-center") + pip("center") + pip("bottom-center");
+            case "4": return pip("top-left") + pip("top-right") + pip("bottom-left") + pip("bottom-right");
+            case "5": return pip("top-left") + pip("top-right") + pip("center") + pip("bottom-left") + pip("bottom-right");
+            case "6": return pip("top-left") + pip("top-right") + pip("middle-left") + pip("middle-right") + pip("bottom-left") + pip("bottom-right");
+            case "7": return pip("top-left") + pip("top-right") + pip("middle-left") + pip("center-high") + pip("middle-right") + pip("bottom-left") + pip("bottom-right");
+            case "8": return pip("top-left") + pip("top-right") + pip("middle-left") + pip("middle-right") + pip("bottom-left") + pip("bottom-right") + pip("center-high") + pip("center-low");
+            case "9": return pip("top-left") + pip("middle-left-high") + pip("center-left-high") + pip("bottom-left") + pip("center") + pip("top-right") + pip("middle-right-high") + pip("center-right-high") + pip("bottom-right");
+            case "10": return pip("top-left") + pip("middle-left-high") + pip("center-left-high") + pip("bottom-left") + pip("center-high") + pip("center-low") + pip("top-right") + pip("middle-right-high") + pip("center-right-high") + pip("bottom-right");
+            default: return "";
+        }
+    }
+
+    let saldo = 1000;
+    let fichaSeleccionada = null;
+
+    function actualizarSaldo() {
+        const indicador = document.getElementById("indicador-ganancia");
+        indicador.textContent = `$${saldo}`;
+    }
+
+    const niveles = [
+        { monto: 1, color: "#4CAF50" },
+        { monto: 5, color: "#2196F3" },
+        { monto: 25, color: "#9C27B0" },
+        { monto: 100, color: "#00BCD4" },
+        { monto: 200, color: "#000000" }
+    ];
+
+    document.querySelectorAll(".ficha").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".ficha").forEach(f => f.classList.remove("activa"));
+            btn.classList.add("activa");
+            fichaSeleccionada = {
+                monto: parseInt(btn.dataset.monto),
+                color: btn.dataset.color
+            };
+        });
+    });
+
+    document.getElementById("apuesta-central").addEventListener("click", () => {
+        if (!fichaSeleccionada) return;
+
+        const monto = fichaSeleccionada.monto;
+
+        if (saldo < monto) {
+            alert("Saldo insuficiente");
+            return;
+        }
+
+        totalApuesta += monto;
+        historialApuestas.push(monto);
+        saldo -= monto;
+        actualizarSaldo();
+
+        const colorFicha = niveles.reduce((acc, ficha) => {
+            return totalApuesta >= ficha.monto ? ficha.color : acc;
+        }, niveles[0].color);
+
+        const nuevaFicha = document.createElement("div");
+        nuevaFicha.className = "ficha-acumulada";
+        nuevaFicha.textContent = `$${totalApuesta}`;
+        nuevaFicha.style.backgroundColor = colorFicha;
+
+        if (colorFicha === "#000000") {
+            nuevaFicha.style.color = "white";
+        }
+
+        const contenedor = document.getElementById("apuesta-central");
+        contenedor.innerHTML = "";
+        contenedor.appendChild(nuevaFicha);
+    });
+
+    document.getElementById("btn-deshacer").addEventListener("click", () => {
+        if (historialApuestas.length === 0) return;
+
+        const ultimoMonto = historialApuestas.pop();
+        totalApuesta -= ultimoMonto;   // ✅ se quita de la apuesta
+        saldo += ultimoMonto;          // ✅ se devuelve al saldo
+        actualizarSaldo();
+
+        const contenedor = document.getElementById("apuesta-central");
+        contenedor.innerHTML = "";
+
+        if (totalApuesta > 0) {
+            const colorFicha = niveles.reduce((acc, ficha) => {
+                return totalApuesta >= ficha.monto ? ficha.color : acc;
+            }, niveles[0].color);
+
+            const nuevaFicha = document.createElement("div");
+            nuevaFicha.className = "ficha-acumulada";
+            nuevaFicha.textContent = `$${totalApuesta}`;
+            nuevaFicha.style.backgroundColor = colorFicha;
+            if (colorFicha === "#000000") nuevaFicha.style.color = "white";
+
+            contenedor.appendChild(nuevaFicha);
+        } else {
+            contenedor.innerHTML = "<div class='placeholder'>+</div>";
+        }
+    });
+
+    document.getElementById("btn-repetir").addEventListener("click", () => {
+        if (apuestaAnterior === 0 || saldo < apuestaAnterior) return;
+
+        // ✅ devolver lo que haya en apuesta-central al saldo
+        saldo += totalApuesta;
+        actualizarSaldo();
+
+        // ✅ resetear apuesta actual
+        totalApuesta = apuestaAnterior;
+        historialApuestas = [apuestaAnterior];
+        saldo -= apuestaAnterior;
+        actualizarSaldo();
+
+        // actualizar visual
+        const colorFicha = niveles.reduce((acc, ficha) => {
+            return totalApuesta >= ficha.monto ? ficha.color : acc;
+        }, niveles[0].color);
+
+        const nuevaFicha = document.createElement("div");
+        nuevaFicha.className = "ficha-acumulada";
+        nuevaFicha.textContent = `$${totalApuesta}`;
+        nuevaFicha.style.backgroundColor = colorFicha;
+        if (colorFicha === "#000000") nuevaFicha.style.color = "white";
+
+        const contenedor = document.getElementById("apuesta-central");
+        contenedor.innerHTML = "";
+        contenedor.appendChild(nuevaFicha);
+    });
+
+
+    document.getElementById("btn-x2").addEventListener("click", () => {
+        let montoADoblar;
+
+        if (totalApuesta > 0) {
+            // ✅ duplicar la apuesta actual
+            montoADoblar = totalApuesta;
+        } else {
+            // ✅ duplicar la apuesta anterior
+            montoADoblar = apuestaAnterior * 2;
+        }
+
+        // si no hay nada que doblar o saldo insuficiente
+        if (!montoADoblar || saldo < montoADoblar) return;
+
+        totalApuesta += montoADoblar;
+        historialApuestas.push(montoADoblar);
+        saldo -= montoADoblar;
+        actualizarSaldo();
+
+        // actualizar visual
+        const colorFicha = niveles.reduce((acc, ficha) => {
+            return totalApuesta >= ficha.monto ? ficha.color : acc;
+        }, niveles[0].color);
+
+        const nuevaFicha = document.createElement("div");
+        nuevaFicha.className = "ficha-acumulada";
+        nuevaFicha.textContent = `$${totalApuesta}`;
+        nuevaFicha.style.backgroundColor = colorFicha;
+        if (colorFicha === "#000000") nuevaFicha.style.color = "white";
+
+        const contenedor = document.getElementById("apuesta-central");
+        contenedor.innerHTML = "";
+        contenedor.appendChild(nuevaFicha);
+    });
+
+
+
+
+    function aplicarResultado(victoria, empate = false) {
+        console.log("Resultado:", victoria ? "Victoria" : empate ? "Empate" : "Derrota");
+        console.log("Apuesta:", totalApuesta, "Saldo antes:", saldo);
+
+        if (victoria) {
+            saldo += totalApuesta * 2;
+        } else if (empate) {
+            saldo += totalApuesta;
+        }
+
+        console.log("Saldo después:", saldo);
+
+        apuestaAnterior = totalApuesta;
+
+        totalApuesta = 0;
+        actualizarSaldo();
+        historialApuestas = [];
+        const contenedor = document.getElementById("apuesta-central");
+        contenedor.innerHTML = "<div class='placeholder'>+</div>";
+
+        totalApuestaPP = 0;
+        historialApuestasPP = [];
+        document.getElementById("apuesta-par").innerHTML = "<div class='placeholder'>PP</div>";
+    }
+
+
+
+    function esBlackjackNatural(cartas) {
+        if (cartas.length !== 2) return false;
+        const rangos = [cartas[0].dataset.rank, cartas[1].dataset.rank];
+        return rangos.includes("A") && rangos.some(r => ["10", "J", "Q", "K"].includes(r));
+    }
+
+
+
+
+    function mostrarGananciaVisual(monto) {
+        const indicador = document.getElementById("indicador-ganancia");
+        const flotante = document.createElement("div");
+        flotante.className = "ganancia-flotante";
+        flotante.textContent = `+$${monto}`;
+        indicador.appendChild(flotante);
+
+        setTimeout(() => flotante.remove(), 1500);
+    }
+
+
+
+    document.getElementById("boton-jugar").addEventListener("click", () => {
+        apuestaBloqueada = true;
+        reiniciarEstadoJuego(); // ✅ reinicia lógica sin tocar saldo
+        abilitarAcciones();
+        oscurecerMesa();
+        const dealerZone = document.querySelector(".mano.dealer .zona-cartas");
+        const playerZone = document.querySelector(".mano.jugador .zona-cartas");
+
+        dealerZone.innerHTML = "";
+        playerZone.innerHTML = "";
+
+        repartirCarta(playerZone, 0, 0); // jugador 1
+        setTimeout(() => repartirCarta(dealerZone, 0, 1), 300); // dealer 1
+        setTimeout(() => repartirCarta(playerZone, 1, 2), 600); // jugador 2
+        setTimeout(() => {
+            repartirCartaVolteada(dealerZone, 1, 3);
+            validarSplit(); // activar o desactivar botón de dividir
+        }, 900);
+        setTimeout(() => {
+
+            document.querySelector(".mano.jugador .contador").style.display = "block";
+            document.querySelector(".mano.dealer .contador").style.display = "block";
+
+            const cartasJugador = document.querySelectorAll(".mano.jugador .zona-cartas .card");
+            console.log("Carta 1:", cartasJugador[0].dataset.rango, cartasJugador[0].dataset.palo);
+            console.log("Carta 2:", cartasJugador[1].dataset.rango, cartasJugador[1].dataset.palo);
+
+            if (esBlackjackNatural(cartasJugador)) {
+                revelarCartaVolteada();
+
+                const cartasDealer = document.querySelectorAll(".mano.dealer .zona-cartas .card:not(.back)");
+                if (esBlackjackNatural(cartasDealer)) {
+                    console.log("Empate por doble blackjack");
+                    aplicarResultado(false, true); // empate
+                } else {
+                    console.log("Blackjack del jugador");
+                    saldo += totalApuesta * 2.5;
+                    mostrarGananciaVisual(totalApuesta * 1.5);
+                    historialApuestas = [];
+                    totalApuesta = 0;
+                    actualizarSaldo();
+                    document.getElementById("apuesta-central").innerHTML = "<div class='placeholder'>+</div>";
+                }
+
+                deshabilitarAcciones();
+                iluminarMesa();
+            }
+
+            const tipoPareja = evaluarParejaPP(cartasJugador);
+
+            if (totalApuestaPP > 0 && tipoPareja) {
+                let multiplicador = 0;
+
+                if (tipoPareja === "perfecto") multiplicador = 25;
+                else if (tipoPareja === "coloreado") multiplicador = 12;
+                else if (tipoPareja === "rojo-negro") multiplicador = 6;
+
+                const gananciaPP = totalApuestaPP * multiplicador;
+                saldo += gananciaPP;
+                mostrarGananciaVisual(gananciaPP);
+                actualizarSaldo();
+
+                console.log(`Pareja ${tipoPareja} detectada. Ganancia PP: $${gananciaPP}`);
+            }
+
+        }, 1200);
+
+    });
+
+    function repartirCarta(zona, index, z) {
+        const palo = palos[Math.floor(Math.random() * palos.length)];
+        const rango = rangos[Math.floor(Math.random() * rangos.length)];
+        const carta = generarCartaHTML(rango, palo);
+        carta.classList.add("card");
+
+        if (zona.closest(".mano").classList.contains("dealer")) {
+            carta.classList.add("entrada-deeler");
+        } else {
+            carta.classList.add("entrada-jugador");
+        }
+
+        carta.style.left = `${index * 30}px`;
+        carta.style.zIndex = z;
+
+        zona.appendChild(carta);
+        actualizarContador(zona.closest(".mano"));
+    }
+
+
+
+
+    function mostrarGanancia(monto) {
+        const indicador = document.getElementById("indicador-ganancia");
+        indicador.textContent = `+ $${monto}`;
+        indicador.style.color = "var(--gold)";
+        indicador.classList.add("destacado");
+
+        setTimeout(() => {
+            indicador.classList.remove("destacado");
+        }, 800);
+    }
+
+    function repartirCartaVolteada(zona, index, z) {
+        const palo = palos[Math.floor(Math.random() * palos.length)];
+        const rango = rangos[Math.floor(Math.random() * rangos.length)];
+
+        const carta = document.createElement("div");
+        carta.classList.add("card", "back", "entrada-deeler");
+        carta.style.left = `${index * 30}px`;
+        carta.style.zIndex = z;
+
+        // Guardar datos para luego revelar
+        carta.dataset.rank = rango;
+        carta.dataset.suit = palo;
+
+        carta.innerHTML = `
+    <div class="back-frame">
+      <div class="back-inner">
+        <svg class="back-pattern" viewBox="0 0 120 180" preserveAspectRatio="none">
+          <defs>
+            <pattern id="tile" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="24" height="24" fill="var(--teal)"></rect>
+              <path d="M12 1 L23 12 L12 23 L1 12 Z" fill="none" stroke="var(--teal-dark)" stroke-width="1.6"></path>
+              <path d="M12 6 L12 18 M6 12 L18 12" stroke="var(--teal-dark)" stroke-width="1.6" stroke-linecap="round"></path>
+              ${[12, 0, 24].map(x => [12, 0, 24].map(y => `
+                <g fill="var(--white)" opacity="0.9" transform="translate(${x},${y})">
+                  <path d="M0,-2 L0,2 M-2,0 L2,0" stroke="var(--white)" stroke-width="1" stroke-linecap="round"></path>
+                  <path d="M0,-3 L0,3 M-3,0 L3,0" stroke="var(--white)" stroke-width="0.6" stroke-linecap="round" transform="rotate(45)"></path>
+                </g>
+              `).join('')).join('')}
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="120" height="180" fill="url(#tile)"></rect>
+        </svg>
+      </div>
+    </div>
+  `;
+
+        zona.appendChild(carta);
+        actualizarContador(document.querySelector(".mano.dealer"));
+    }
+
+    function revelarCartaVolteada() {
+        const dealerZone = document.querySelector(".mano.dealer .zona-cartas");
+        const cartaVolteada = dealerZone.querySelector(".card.back");
+
+        if (cartaVolteada) {
+            const rango = cartaVolteada.dataset.rank;
+            const palo = cartaVolteada.dataset.suit;
+
+            const cartaRevelada = generarCartaHTML(rango, palo);
+            cartaRevelada.classList.add("card", "entrada-dealer");
+            cartaRevelada.style.left = cartaVolteada.style.left;
+            cartaRevelada.style.zIndex = cartaVolteada.style.zIndex;
+
+            dealerZone.replaceChild(cartaRevelada, cartaVolteada);
+            actualizarContador(document.querySelector(".mano.dealer"));
+        }
+        actualizarContador(document.querySelector(".mano.dealer"));
+    }
+
+    document.getElementById("btn-hit").addEventListener("click", () => {
+        const zonaJugador = document.querySelector(".mano.jugador .zona-cartas");
+        repartirCarta(zonaJugador, zonaJugador.children.length, zonaJugador.children.length);
+        verificarLimiteJugador();
+    });
+
+
+    document.getElementById("btn-stand").addEventListener("click", () => {
+        mostrarSoloValorMayor(document.querySelector(".mano.jugador"));
+        deshabilitarAcciones();
+        turnoDealer();
+    });
+
+    document.getElementById("btn-double").addEventListener("click", () => {
+        const zonaJugador = document.querySelector(".mano.jugador .zona-cartas");
+        repartirCarta(zonaJugador, zonaJugador.children.length, zonaJugador.children.length);
+        verificarLimiteJugador();
+        mostrarSoloValorMayor(document.querySelector(".mano.jugador"));
+        deshabilitarAcciones();
+        turnoDealer();
+    });
+
+
+    document.getElementById("btn-split").addEventListener("click", () => {
+        // lógica de dividir en dos manos (puedo ayudarte a modularla si querés)
+        alert("Función de dividir aún no implementada.");
+    });
+
+    function validarSplit() {
+        const cartas = document.querySelectorAll(".mesa-inferior .card");
+        if (cartas.length === 2) {
+            const r1 = cartas[0].dataset.rank;
+            const r2 = cartas[1].dataset.rank;
+            document.getElementById("btn-split").disabled = r1 !== r2;
+        } else {
+            document.getElementById("btn-split").disabled = true;
+        }
+    }
+
+    function removerCartaConSalida(carta) {
+        carta.classList.remove("entrada-jugador", "entrada-deeler");
+        carta.classList.add("salida");
+        setTimeout(() => carta.remove(), 800);
+    }
+
+    function obtenerValor(rango) {
+        if (["J", "Q", "K"].includes(rango)) return 10;
+        if (rango === "A") return 11;
+        return parseInt(rango);
+    }
+
+    function calcularTotalVisual(cartas) {
+        let total = 0;
+        let ases = 0;
+
+        cartas.forEach(carta => {
+            const rango = carta.dataset.rank;
+            const valor = obtenerValor(rango);
+            total += valor;
+            if (rango === "A") ases++;
+        });
+
+        const menorPosible = total - (ases * 10);
+        let totalAjustado = total;
+        let asesRestantes = ases;
+
+        while (totalAjustado > 21 && asesRestantes > 0) {
+            totalAjustado -= 10;
+            asesRestantes--;
+        }
+
+        const tieneAs = ases > 0;
+
+        if (totalAjustado === 21) return { visual: "21", valor: 21 };
+        if (tieneAs && menorPosible !== totalAjustado && totalAjustado <= 20) {
+            return { visual: `${menorPosible}/${totalAjustado}`, valor: totalAjustado };
+        }
+
+        return { visual: `${menorPosible}`, valor: menorPosible };
+    }
+
+
+    function turnoDealer() {
+        revelarCartaVolteada();
+        const dealerZone = document.querySelector(".mano.dealer .zona-cartas");
+        const cartasDealer = dealerZone.querySelectorAll(".card:not(.back)");
+        let total = calcularTotalNumerico(cartasDealer);
+
+        function finalizarTurnoDealer() {
+            mostrarSoloValorMayor(document.querySelector(".mano.dealer"));
+            console.log("Evaluando resultado con apuesta:", totalApuesta);
+            evaluarResultado();
+            iluminarMesa();
+
+        }
+
+        if (jugadorSePaso) {
+            finalizarTurnoDealer();
+            return;
+        }
+
+        function pedirCartaDealer() {
+            const cartasVisibles = dealerZone.querySelectorAll(".card:not(.back)");
+            const z = cartasVisibles.length;
+
+            repartirCarta(dealerZone, z, z + 1);
+
+            setTimeout(() => {
+                const nuevasCartas = dealerZone.querySelectorAll(".card:not(.back)");
+                const nuevoTotal = calcularTotalNumerico(nuevasCartas);
+                actualizarContador(dealerZone.closest(".mano"));
+
+                if (nuevoTotal < 17) {
+                    pedirCartaDealer();
+                } else {
+                    finalizarTurnoDealer();
+                }
+            }, 600);
+        }
+
+        if (total < 17) {
+            setTimeout(pedirCartaDealer, 600);
+        } else {
+            setTimeout(finalizarTurnoDealer, 800);
+        }
+    }
+
+
+    function calcularTotalNumerico(cartas) {
+        let total = 0;
+        let ases = 0;
+
+        cartas.forEach(carta => {
+            const rango = carta.dataset.rank;
+            const valor = obtenerValor(rango);
+            total += valor;
+            if (rango === "A") ases++;
+        });
+
+        while (total > 21 && ases > 0) {
+            total -= 10;
+            ases--;
+        }
+
+        return total;
+    }
+
+    function evaluarResultado() {
+        const dealerTotal = calcularTotalNumerico(document.querySelectorAll(".mano.dealer .zona-cartas .card"));
+        const jugadorTotal = calcularTotalNumerico(document.querySelectorAll(".mano.jugador .zona-cartas .card"));
+
+        console.log("Jugador:", jugadorTotal, "Dealer:", dealerTotal);
+        apuestaBloqueada = false;
+
+        if (jugadorTotal > 21) {
+            console.log("Jugador se pasó");
+            return aplicarResultado(false);
+        }
+
+        if (dealerTotal > 21) {
+            console.log("Dealer se pasó");
+            return aplicarResultado(true);
+        }
+
+        if (jugadorTotal > dealerTotal) {
+            console.log("Jugador gana");
+            return aplicarResultado(true);
+        }
+
+        if (jugadorTotal < dealerTotal) {
+            console.log("Dealer gana");
+            return aplicarResultado(false);
+        }
+
+
+        console.log("Empate");
+        return aplicarResultado(false, true);
+    }
+
+
+
+
+    function actualizarContador(mano) {
+        const cartas = mano.querySelectorAll(".zona-cartas .card:not(.back)");
+        const total = calcularTotalVisual(cartas);
+        mano.querySelector(".contador").textContent = total.visual;
+
+    }
+
+
+    function deshabilitarAcciones() {
+        document.getElementById("btn-hit").disabled = true;
+        document.getElementById("btn-double").disabled = true;
+        document.getElementById("btn-stand").disabled = true;
+        document.getElementById("btn-split").disabled = true;
+    }
+    function abilitarAcciones() {
+        document.getElementById("btn-hit").disabled = false;
+        document.getElementById("btn-double").disabled = false;
+        document.getElementById("btn-stand").disabled = false;
+        document.getElementById("btn-split").disabled = false;
+    }
+
+    function verificarLimiteJugador() {
+        const cartas = document.querySelectorAll(".mano.jugador .zona-cartas .card:not(.back)");
+        const total = calcularTotalNumerico(cartas);
+
+        if (total > 21) {
+            jugadorSePaso = true;
+            deshabilitarAcciones();
+            turnoDealer(); // ✅ jugador se pasó, turno del dealer
+        } else if (total === 21) {
+            deshabilitarAcciones();
+            turnoDealer(); // ✅ jugador llegó a 21 exacto, turno del dealer
+        }
+    }
+
+
+
+    function mostrarSoloValorMayor(mano) {
+        const cartas = mano.querySelectorAll(".zona-cartas .card:not(.back)");
+        const total = calcularTotalVisual(cartas);
+        mano.querySelector(".contador").textContent = total.valor;
+    }
+
+    function reiniciarEstadoJuego() {
+        jugadorSePaso = false;
+        resultadoEvaluado = false;
+
+        const dealerZone = document.querySelector(".mano.dealer .zona-cartas");
+        const playerZone = document.querySelector(".mano.jugador .zona-cartas");
+
+        dealerZone.innerHTML = "";
+        playerZone.innerHTML = "";
+
+        document.querySelector(".mano.jugador .contador").textContent = "";
+        document.querySelector(".mano.dealer .contador").textContent = "";
+    }
+
+    function oscurecerMesa() {
+        document.querySelector(".mesa-inferior").classList.add("desactivada");
+    }
+
+    function iluminarMesa() {
+        document.querySelector(".mesa-inferior").classList.remove("desactivada");
+    }
+
+    document.getElementById("apuesta-par").addEventListener("click", apostarEnPP);
+
+    function apostarEnPP() {
+        if (!fichaSeleccionada || saldo < fichaSeleccionada.monto) return;
+
+        saldo -= fichaSeleccionada.monto;
+        actualizarSaldo();
+
+        totalApuestaPP += fichaSeleccionada.monto;
+        historialApuestasPP.push(fichaSeleccionada.monto);
+
+        // elegir color según niveles
+        const colorFicha = niveles.reduce((acc, ficha) => {
+            return totalApuestaPP >= ficha.monto ? ficha.color : acc;
+        }, niveles[0].color);
+
+        const nuevaFicha = document.createElement("div");
+        nuevaFicha.className = "ficha-acumulada";
+        nuevaFicha.textContent = `$${totalApuestaPP}`;
+        nuevaFicha.style.backgroundColor = colorFicha;
+        if (colorFicha === "#000000") nuevaFicha.style.color = "white";
+
+        const contenedor = document.getElementById("apuesta-par");
+        contenedor.innerHTML = "";
+        contenedor.appendChild(nuevaFicha);
+    }
+
+    function evaluarParejaPP(cartas) {
+        if (cartas.length < 2) return null;
+
+        const [c1, c2] = cartas;
+        const rango1 = c1.dataset.rank;
+        const rango2 = c2.dataset.rank;
+        const palo1 = c1.dataset.suit;
+        const palo2 = c2.dataset.suit;
+
+        if (rango1 !== rango2) return null;
+
+        const esNegro = p => p === "♣" || p === "♠";
+        const esRojo = p => p === "♥" || p === "♦";
+
+        if (palo1 === palo2) {
+            return "perfecto"; // mismo palo
+        } else if ((esNegro(palo1) && esNegro(palo2)) || (esRojo(palo1) && esRojo(palo2))) {
+            return "coloreado"; // mismo color
+        } else {
+            return "rojo-negro"; // distinto color
+        }
+    }
+
+
+
+
+</script>
+
+</html>

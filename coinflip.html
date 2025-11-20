@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coinara | Coinflip</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="coinflip.css">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a class="logo" href="home.html">Coinara</a>
+
+            <div class="playing">
+                <div class="play-button">
+                    <div class="countdown">Juegos</div>
+                </div>
+                <div class="play-button">
+                    <div class="countdown">Jackpots</div>
+                </div>
+            </div>
+
+            <button class="promo-button">
+                <h4>Tu próximo Rakeback</h4>
+                <div class="countdown">20h 32m 40s</div>
+            </button>
+
+            <nav class="info-nav">
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Juegos</a></li>
+                    <li><a href="#">Club VIP</a></li>
+                    <li><a href="#">Soporte en Vivo</a></li>
+                    <li><a href="#">Mis Bonos</a></li>
+                </ul>
+            </nav>
+
+            <nav class="info-nav">
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Promociones</a></li>
+                    <li><a href="#">Patrocinios</a></li>
+                    <li><a href="#">Licencias y Seguridad</a></li>
+                    <li><a href="#">Reseñas</a></li>
+                    <li><a href="#">Noticias</a></li>
+                </ul>
+            </nav>
+
+            <div class="language-selector">
+                <label for="idioma">Idioma:</label>
+                <select id="idioma">
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="coinflip.html">Inicio</a></li>
+                            <li><a href="dice.html">Perfil</a></li>
+                            <li><a href="mines.html">Bonos</a></li>
+                            <li><a href="bl.html">Club VIP</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="saldo">
+                        <span class="label">Tu Saldo</span>
+                        <span class="monto">$1677.73</span>
+                    </div>
+                    <button class="depositar">Retiro</button>
+                    <div class="user-widget">
+                        <img src="imagenes/dragon.png" alt="Avatar Coinara" class="avatar" />
+                        <button class="notificaciones">
+                            🔔
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <main class="content">
+
+                <section class="coinflip-header">
+                    <div class="coinflip-bar">
+                        <a href="#" class="coinflip-back">← Ver todo</a>
+                        <div class="coinflip-title">
+                            <span class="coin-icon">🪙</span>
+                            <h2>COINFLIP</h2>
+                        </div>
+                        <a href="#" class="coinflip-guide">🔊 Guía</a>
+                    </div>
+                </section>
+
+                <section class="coinara-juego">
+                    <div class="juego-grid">
+
+                        <div class="panel-apuesta">
+                            <h3>Saldo Total: <span class="monto">$1677.73</span></h3>
+                            <div class="indicador-saldo-neto" id="indicador-saldo-neto">
+                                Balance: <span class="valor-neto">$0.00</span>
+                            </div>
+
+                            <div class="input-apuesta">
+                                <span>$</span>
+                                <input type="number" id="monto-apuesta" value="10" min="1" />
+                                <div class="ajustes-apuesta">
+                                    <button class="ajuste" id="ajuste-mitad">1/2</button>
+                                    <button class="ajuste" id="ajuste-doble">2x</button>
+                                    <button class="ajuste" id="ajuste-max">Max</button>
+                                </div>
+                            </div>
+                            <h3>Lado</h3>
+
+                            <div class="botones-lado">
+                                <button class="btn-cara" id="btn-cara">
+                                    <img src="imagenes/cara.png" />
+                                    <span>Cara</span>
+                                </button>
+                                <button class="btn-cruz" id="btn-cruz">
+                                    <img src="imagenes/cruz.png" />
+                                    <span>Cruz</span>
+                                </button>
+                            </div>
+
+                            <button class="btn-retirar" id="btn-retirar">Apostar</button>
+
+                            <div class="bloque-interactivo">
+
+                                <div id="historial-apuestas" class="bloque-historial">
+                                    <h4>Última apuesta</h4>
+                                    <div id="lista-apuestas" class="lista-apuestas">
+                                        <span class="placeholder">Aún no hay apuestas registradas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-juego">
+                            <div class="juego-header">
+                                <div class="multiplicadores-wrapper">
+                                    <div class="multiplicadores" id="historial-coeficientes">
+                                        <span class="placeholder">Los resultados de los juegos se mostrarán aquí</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="juego-contenido">
+                                <div class="info-lateral izquierda">
+                                    <span id="serie">0</span>
+                                    <span>Serie</span>
+                                </div>
+
+                                <div class="moneda" id="moneda">
+                                    <div class="cara">
+                                        <img src="imagenes/cara.png" alt="Cara" />
+                                    </div>
+                                    <div class="cruz">
+                                        <img src="imagenes/cruz.png" alt="Cruz" />
+                                    </div>
+                                </div>
+
+                                <div class="info-lateral derecha">
+                                    <span id="coef">x0</span>
+                                    <span>Coeficiente</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="desplegable-completo">
+                        <div class="coinflip-barra">
+                            <div class="coinflip-toggle">
+                                <div class="coinflip-izquierda">
+                                    <h2>Coinglip Original de Coinara</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="coinflip-contenido">
+                            <div class="coinflip-grid">
+                                <div class="coinflip-imagen-wrapper">
+                                    <img src="imagenes/coinflip-coinara.png" alt="Coinflip Originals"
+                                        class="coinflip-imagen" />
+                                </div>
+                                <div class="coinflip-texto">
+                                    <h4 class="coinflip-titulo">🪙 Coinglip Original de Coinara</h4>
+                                    <p>
+                                        Coinara presenta una experiencia exclusiva con su juego original: Coinflip. Este
+                                        juego combina simplicidad y emoción en una mecánica directa pero estratégica. El
+                                        jugador elige entre dos opciones: “Cara” o “Cruz”. Una vez realizada la apuesta,
+                                        se lanza la moneda. Si el resultado coincide con la elección, el jugador gana y
+                                        puede decidir entre retirar sus ganancias o continuar apostando para
+                                        multiplicarlas.
+                                    </p>
+                                    <p>
+                                        Cada ronda adicional aumenta el potencial de recompensa, pero también el riesgo.
+                                        Coinflip está diseñado para ofrecer decisiones rápidas, tensión progresiva y una
+                                        estética envolvente que refuerza la experiencia de juego. Ideal para quienes
+                                        buscan adrenalina con control
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <section class="seccion-reseñas">
+                    <h2>Reseñas</h2>
+                    <div class="reseñas-grid">
+                        <div class="reseña-card">
+                            <p class="usuario">olive*** <span>(Jugador desde 2024)</span></p>
+                            <p class="texto">Huge shoutout to Coinara! Con mis ganancias me compré el auto de mis
+                                sueños.</p>
+                        </div>
+                        <div class="reseña-card">
+                            <p class="usuario">hap10*** <span>(Jugador desde 2023)</span></p>
+                            <p class="texto">Deposité $4,000 y gané $30,000. ¡Me compré un reloj de lujo!</p>
+                        </div>
+                        <div class="reseña-card">
+                            <p class="usuario">1shaw*** <span>(Jugador desde 2025)</span></p>
+                            <p class="texto">Gracias Coinara, ¡son los mejores! Estoy viviendo como nunca.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="footer">
+                    <div class="footer-grid">
+                        <div class="footer-col">
+                            <h4>Principal</h4>
+                            <ul>
+                                <li><a href="#">Juegos</a></li>
+                                <li><a href="#">Jackpots</a></li>
+                                <li><a href="#">Promociones</a></li>
+                                <li><a href="#">Club VIP</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Equipo</h4>
+                            <ul>
+                                <li><a href="#">Sobre Nosotros</a></li>
+                                <li><a href="#">Patrocinios</a></li>
+                                <li><a href="#">Redes</a></li>
+                                <li><a href="#">Soporte en Vivo</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Información</h4>
+                            <ul>
+                                <li><a href="#">Política de Privacidad</a></li>
+                                <li><a href="#">Términos de Servicio</a></li>
+                                <li><a href="#">Licencias y Seguridad</a></li>
+                                <li><a href="#">Política AML</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h4>Perfil</h4>
+                            <ul>
+                                <li><a href="#">Depósito</a></li>
+                                <li><a href="#">Retiro</a></li>
+                                <li><a href="#">Bonos</a></li>
+                                <li><a href="#">Configuración</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col soporte">
+                            <h4>Soporte 24/7</h4>
+                            <p>¿Tienes preguntas? Contáctanos en cualquier momento.</p>
+                            <button class="btn-soporte">Escríbenos</button>
+                        </div>
+                    </div>
+                    <!--<div class="footer-logos">
+                        <img src="bitcoin.svg" alt="Bitcoin">
+                        <img src="ethereum.svg" alt="Ethereum">
+                        <img src="tether.svg" alt="Tether">
+                        <img src="ripple.svg" alt="Ripple">
+                        <img src="tron.svg" alt="TRON">
+                    </div>-->
+                </footer>
+                <div class="footer-legal">
+                    <div class="footer-top">
+                        <div class="logo-footer">Coinara</div>
+                        <div class="footer-lang">
+                            <span>Idioma:</span>
+                            <button class="lang-btn">ES</button>
+                            <button class="lang-btn">EN</button>
+                        </div>
+                    </div>
+
+                    <div class="footer-info">
+                        <p><strong>© 2025 Coinara | Todos los derechos reservados.</strong></p>
+                        <p>
+                            Coinara.pro es propiedad y está operado por Coinara Gaming B.V., número de registro: 157372,
+                            dirección registrada: Korporoweg 10, Willemstad, Curazao.
+                        </p>
+                        <p>
+                            La empresa agente de pagos es Medium Rare Limited con dirección 7-9 Riga Feraiou, LIZANTIA
+                            COURT, Oficina 310,
+                            Agioi Omologites, 1087 Nicosia, Chipre y número de registro: HE 379741.
+                        </p>
+                        <p>Coinara es un símbolo de transparencia en el juego y pagos instantáneos.</p>
+                        <p>
+                            <strong>Soporte: </strong><a href="mailto:support@coinara.com">support@coinara.com</a> |
+                            <strong>Atención: </strong><a href="mailto:soporte@coinara.com">soporte@coinara.com</a> |
+                            <strong>Quejas: </strong><a href="mailto:quejas@coinara.com">quejas@coinara.com</a>
+                        </p>
+                    </div>
+
+                    <div class="footer-logos">
+                        <!-- <img src="responsible.svg" alt="Juego Responsable"> -->
+                        <!-- <img src="hub88.svg" alt="Hub88"> -->
+                        <!-- <img src="betblocker.svg" alt="Betblocker"> -->
+                        <!-- <img src="18plus.svg" alt="18+"> -->
+                        <!-- <img src="gcb.svg" alt="GCB"> -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="alerta-apuesta hidden" id="alerta-apuesta">
+        <span class="icono-alerta">⚠️</span>
+        <span class="mensaje-alerta">La apuesta mínima es de <strong>$0.10</strong></span>
+        <button class="cerrar-alerta" onclick="cerrarAlerta()">✕</button>
+    </div>
+</body>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const barra = document.querySelector(".desplegable-completo");
+        const toggle = barra.querySelector(".coinflip-toggle");
+        const contenido = barra.querySelector(".coinflip-contenido");
+
+        toggle.addEventListener("click", () => {
+            contenido.classList.toggle("mostrar");
+        });
+    });
+</script>
+
+<script>
+    
+    function cerrarAlerta() {
+        document.getElementById("alerta-apuesta").classList.add("hidden");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const montoInput = document.getElementById("monto-apuesta");
+        const btnAccion = document.getElementById("btn-retirar");
+        const btnCara = document.getElementById("btn-cara");
+        const btnCruz = document.getElementById("btn-cruz");
+        const moneda = document.getElementById("moneda");
+        const serie = document.getElementById("serie");
+        const coef = document.getElementById("coef");
+        const ajusteMitad = document.getElementById("ajuste-mitad");
+        const ajusteDoble = document.getElementById("ajuste-doble");
+        const ajusteMax = document.getElementById("ajuste-max");
+        const historialCoeficientes = document.getElementById("historial-coeficientes");
+
+        let monto = 0;
+        let serieCount = 0;
+        let coefValue = 1;
+        let saldoGanado = 0;
+        let ladoElegido = null;
+        let juegoActivo = false;
+        let resultadoMoneda = null;
+        let saldoNeto = 0;
+
+        desactivarBotonesLado();
+        btnAccion.textContent = "Apostar";
+        actualizarIndicadores();
+        mostrarPlaceholder();
+
+        btnAccion.addEventListener("click", () => {
+            if (!juegoActivo) {
+                monto = parseFloat(montoInput.value);
+
+                // Validación: monto no numérico
+                if (isNaN(monto)) {
+                    mostrarAlertaApuesta("min", 0.10);
+                    return;
+                }
+
+                // Validación: monto menor al mínimo
+                if (monto < 0.10) {
+                    mostrarAlertaApuesta("min", 0.10);
+                    return;
+                }
+
+                // Validación: monto mayor al máximo VIP
+                const maximoVIP = 5000;
+                if (monto > maximoVIP) {
+                    mostrarAlertaApuesta("max", maximoVIP);
+                    return;
+                }
+                if (monto > 0) {
+                    btnAccion.disabled = true;
+                    juegoActivo = true;
+                    serieCount = 0;
+                    coefValue = 1;
+                    saldoGanado = monto;
+                    activarBotonesLado();
+                    desactivarInputApuesta();
+                    actualizarIndicadores();
+                }
+            } else {
+                saldoNeto += saldoGanado - monto;
+                actualizarIndicadorNeto();
+                mostrarAlertaRetiro(coefValue, saldoGanado);
+                juegoActivo = false;
+                btnAccion.textContent = "Apostar";
+                btnAccion.disabled = false;
+                desactivarBotonesLado();
+                activarInputApuesta();
+                serieCount = 0;
+                coefValue = 0;
+                saldoGanado = 0;
+                actualizarIndicadores();
+            }
+        });
+
+        btnCara.addEventListener("click", () => lanzarMoneda("cara"));
+        btnCruz.addEventListener("click", () => lanzarMoneda("cruz"));
+
+        function lanzarMoneda(lado) {
+            ladoElegido = lado;
+            desactivarBotonesLado();
+            desactivarBotonAccion();
+
+            moneda.classList.remove("giro-cara", "giro-cruz");
+            void moneda.offsetWidth;
+
+            resultadoMoneda = Math.random() < 0.5 ? "cara" : "cruz";
+            moneda.classList.add(resultadoMoneda === "cara" ? "giro-cruz" : "giro-cara");
+
+            setTimeout(() => {
+                evaluarResultado();
+            }, 2000);
+        }
+
+        function evaluarResultado() {
+            const gano = resultadoMoneda.toLowerCase() === ladoElegido.toLowerCase();
+
+            if (gano) {
+                serieCount++;
+                coefValue = parseFloat((coefValue + 1).toFixed(2));
+                saldoGanado = parseFloat((monto * coefValue).toFixed(2));
+                btnAccion.textContent = `Retirar: $${saldoGanado.toFixed(2)}`;
+                btnAccion.disabled = false;
+                activarBotonesLado();
+                activarBotonAccion();
+                agregarCoeficiente(coefValue);
+            } else {
+                serieCount = 0;
+                coefValue = 0;
+                saldoGanado = 0;
+                juegoActivo = false;
+                btnAccion.textContent = "Apostar";
+                btnAccion.disabled = false;
+                desactivarBotonesLado();
+                activarInputApuesta();
+                activarBotonAccion();
+                agregarCoeficiente(0);
+                saldoNeto -= monto;
+                actualizarIndicadorNeto();
+            }
+
+            registrarApuesta(monto, resultadoMoneda, saldoGanado);
+            actualizarIndicadores();
+        }
+
+        function agregarCoeficiente(valor) {
+            const placeholder = historialCoeficientes.querySelector(".placeholder");
+            if (placeholder) placeholder.remove();
+
+            const nuevoCoef = document.createElement("span");
+            nuevoCoef.classList.add("animado");
+            nuevoCoef.textContent = `x${valor.toFixed(2)}`;
+
+            if (valor === 0) {
+                nuevoCoef.classList.add("loss");
+            } else {
+                if (ladoElegido === "cara") {
+                    nuevoCoef.classList.add("cara-win");
+                } else if (ladoElegido === "cruz") {
+                    nuevoCoef.classList.add("cruz-win");
+                }
+            }
+
+            historialCoeficientes.appendChild(nuevoCoef);
+            desplazarCarrusel();
+
+        }
+
+        function mostrarPlaceholder() {
+            if (!historialCoeficientes.querySelector("span")) {
+                const placeholder = document.createElement("span");
+                placeholder.classList.add("placeholder");
+                placeholder.textContent = "Los resultados de los juegos se mostrarán aquí";
+                historialCoeficientes.appendChild(placeholder);
+            }
+        }
+
+        function actualizarIndicadores() {
+            serie.textContent = `${serieCount}`;
+            coef.textContent = `x${coefValue}`;
+        }
+
+        function activarBotonesLado() {
+            btnCara.disabled = false;
+            btnCruz.disabled = false;
+            btnCara.classList.remove("deshabilitado");
+            btnCruz.classList.remove("deshabilitado");
+        }
+
+        function desactivarBotonesLado() {
+            btnCara.disabled = true;
+            btnCruz.disabled = true;
+            btnCara.classList.add("deshabilitado");
+            btnCruz.classList.add("deshabilitado");
+        }
+
+        ajusteMitad.addEventListener("click", () => {
+            let valor = parseFloat(montoInput.value);
+            valor = Math.max(1, parseFloat((valor / 2).toFixed(2)));
+            montoInput.value = valor;
+        });
+
+        ajusteDoble.addEventListener("click", () => {
+            let valor = parseFloat(montoInput.value);
+            valor = parseFloat((valor * 2).toFixed(2));
+            montoInput.value = valor;
+        });
+
+        ajusteMax.addEventListener("click", () => {
+            montoInput.value = 10000;
+        });
+
+        function activarInputApuesta() {
+            montoInput.disabled = false;
+            montoInput.classList.remove("deshabilitado");
+            ajusteMitad.disabled = false;
+            ajusteDoble.disabled = false;
+            ajusteMax.disabled = false;
+            ajusteMitad.classList.remove("deshabilitado");
+            ajusteDoble.classList.remove("deshabilitado");
+            ajusteMax.classList.remove("deshabilitado");
+        }
+
+        function desactivarInputApuesta() {
+            montoInput.disabled = true;
+            montoInput.classList.add("deshabilitado");
+            ajusteMitad.disabled = true;
+            ajusteDoble.disabled = true;
+            ajusteMax.disabled = true;
+            ajusteMitad.classList.add("deshabilitado");
+            ajusteDoble.classList.add("deshabilitado");
+            ajusteMax.classList.add("deshabilitado");
+        }
+
+        function desactivarBotonAccion() {
+            btnAccion.disabled = true;
+            btnAccion.classList.add("deshabilitado");
+        }
+
+        function activarBotonAccion() {
+            btnAccion.disabled = false;
+            btnAccion.classList.remove("deshabilitado");
+        }
+
+        function registrarApuesta(monto, resultado, ganancia) {
+
+            const lista = document.getElementById("lista-apuestas");
+            const placeholder = lista.querySelector(".placeholder");
+            if (placeholder) placeholder.remove();
+
+            const entrada = document.createElement("span");
+            entrada.classList.add("entrada-apuesta");
+
+            entrada.innerHTML = `Apostaste $${monto.toFixed(2)} a ${ladoElegido}: <span class="monto-ganado">$${ganancia.toFixed(2)}</span>`;
+
+            lista.prepend(entrada);
+
+            const entradas = lista.querySelectorAll("span.entrada-apuesta");
+            if (entradas.length > 1) {
+                entradas[entradas.length - 1].remove();
+            }
+            actualizarIndicadorNeto();
+        }
+
+        function mostrarAlertaRetiro(coeficiente, monto) {
+            const panelJuego = document.querySelector(".panel-juego");
+            if (!panelJuego) return;
+
+            const alerta = document.createElement("div");
+            alerta.classList.add("alerta-retiro");
+
+            alerta.innerHTML = `
+                <div class="alerta-retiro-contenido">
+                <div class="coeficiente">x${coeficiente.toFixed(2)}</div>
+                <hr class="divisor-retiro" />
+                <div class="monto">$${monto.toFixed(2)}</div>
+                </div>
+            `;
+            panelJuego.style.position = "relative";
+            panelJuego.appendChild(alerta);
+
+            setTimeout(() => {
+                alerta.classList.add("visible");
+            }, 10);
+
+            setTimeout(() => {
+                alerta.classList.remove("visible");
+                setTimeout(() => alerta.remove(), 400);
+            }, 2000);
+        }
+
+        function actualizarIndicadorNeto() {
+            const netoEl = document.querySelector(".valor-neto");
+
+            const esPositivo = saldoNeto > 0;
+            const esNegativo = saldoNeto < 0;
+
+            let texto = "";
+
+            if (esPositivo) {
+                texto = `+$${saldoNeto.toFixed(2)}`;
+                netoEl.classList.add("positivo");
+                netoEl.classList.remove("negativo");
+            } else if (esNegativo) {
+                texto = `-$${Math.abs(saldoNeto).toFixed(2)}`;
+                netoEl.classList.add("negativo");
+                netoEl.classList.remove("positivo");
+            } else {
+                texto = `$0.00`;
+                netoEl.classList.remove("positivo", "negativo");
+            }
+
+            netoEl.textContent = texto;
+        }
+
+
+        function mostrarAlertaApuesta(tipo, valor) {
+            const alerta = document.getElementById("alerta-apuesta");
+            const mensaje = alerta.querySelector(".mensaje-alerta");
+
+            if (tipo === "min") {
+                mensaje.innerHTML = `La apuesta mínima es de <strong>$${valor.toFixed(2)}</strong>`;
+            } else if (tipo === "max") {
+                mensaje.innerHTML = `La apuesta máxima para tu nivel VIP es <strong>$${valor.toFixed(2)}</strong>`;
+            }
+
+            alerta.classList.add("visible");
+            alerta.classList.remove("hidden");
+        }
+
+
+
+        function ajustarCoeficientesAlAncho() {
+            const contenedor = document.getElementById("historial-coeficientes");
+            const panel = document.querySelector(".panel-juego");
+
+            let totalWidth = 0;
+            const coeficientes = contenedor.querySelectorAll("span:not(.placeholder)");
+
+            coeficientes.forEach(span => {
+                const style = window.getComputedStyle(span);
+                const margin = parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+                totalWidth += span.offsetWidth + margin;
+            });
+
+            const maxWidth = panel.offsetWidth - 32;
+
+            while (totalWidth > maxWidth && coeficientes.length > 0) {
+                contenedor.removeChild(coeficientes[coeficientes.length - 1]);
+                totalWidth = 0;
+                const nuevos = contenedor.querySelectorAll("span:not(.placeholder)");
+                nuevos.forEach(span => {
+                    const style = window.getComputedStyle(span);
+                    const margin = parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+                    totalWidth += span.offsetWidth + margin;
+                });
+            }
+        }
+
+        function desplazarCarrusel() {
+            const wrapper = document.querySelector(".multiplicadores-wrapper");
+            const contenedor = document.getElementById("historial-coeficientes");
+
+            const wrapperWidth = wrapper.offsetWidth;
+            const contenidoWidth = contenedor.scrollWidth;
+
+            if (contenidoWidth > wrapperWidth) {
+                const exceso = contenidoWidth - wrapperWidth;
+                contenedor.style.transform = `translateX(-${exceso}px)`;
+            } else {
+                contenedor.style.transform = `translateX(0)`;
+            }
+        }
+
+    });
+
+</script>
+
+</html>
